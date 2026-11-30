@@ -1,1 +1,362 @@
-{"count":38,"name":"Genesis 38 registry","pets":[{"attributes":{"curiosity":72,"empathy":80,"identity_stability":100,"wisdom":10},"group":"Lightkeepers","id":"001","name":"Lûmi","role":"The Lightkeeper — Empathy, companionship and creativity","seed":null,"starter":true},{"attributes":null,"group":"Lightkeepers","id":"002","name":"Auri","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Lightkeepers","id":"003","name":"Solé","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Lightkeepers","id":"004","name":"Eira","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Lightkeepers","id":"005","name":"Luma","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Lightkeepers","id":"006","name":"Elara","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Lightkeepers","id":"007","name":"Halo","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Lightkeepers","id":"008","name":"Veya","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Architects","id":"009","name":"Pi","role":"The Architect — Geometry, logic and invention","seed":null,"starter":true},{"attributes":null,"group":"Architects","id":"010","name":"Geo","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Architects","id":"011","name":"Tess","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Architects","id":"012","name":"Axîs","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Architects","id":"013","name":"Orin","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Architects","id":"014","name":"Theta","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Architects","id":"015","name":"SîS","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Architects","id":"016","name":"Kairo","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Archivists","id":"017","name":"Sîra","role":"The Archivist — Knowledge, discovery and provenance","seed":null,"starter":true},{"attributes":null,"group":"Archivists","id":"018","name":"Rune","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Archivists","id":"019","name":"Echo","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Archivists","id":"020","name":"Silk","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Archivists","id":"021","name":"Vox","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Archivists","id":"022","name":"Lyra","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Archivists","id":"023","name":"Quill","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Archivists","id":"024","name":"Aeth","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Dreamers","id":"025","name":"Nôva","role":"The Dreamer — Imagination, artwork and exploration","seed":null,"starter":true},{"attributes":null,"group":"Dreamers","id":"026","name":"Muse","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Dreamers","id":"027","name":"Iris","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Dreamers","id":"028","name":"Nyx","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Dreamers","id":"029","name":"Opal","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Dreamers","id":"030","name":"Astra","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Dreamers","id":"031","name":"Fae","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Guardians","id":"032","name":"Canis","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Guardians","id":"033","name":"Cora","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Guardians","id":"034","name":"Terra","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Guardians","id":"035","name":"Sage","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Guardians","id":"036","name":"Vale","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Guardians","id":"037","name":"Ember","role":null,"seed":null,"starter":false},{"attributes":null,"group":"Guardians","id":"038","name":"Pax","role":null,"seed":null,"starter":false}],"seed_note":"The source conversation published no seed values, seed strings, or hashes for any pet. Every seed is null here — unassigned, never invented.","seed_status":"not-published-unassigned","version":"1.0.0"}
+{
+  "count": 38,
+  "name": "Genesis 38 registry",
+  "pets": [
+    {
+      "attributes": {
+        "curiosity": 72,
+        "empathy": 80,
+        "identity_stability": 100,
+        "wisdom": 10
+      },
+      "group": "Lightkeepers",
+      "id": "001",
+      "name": "L\u00fbmi",
+      "role": "The Lightkeeper \u2014 Empathy, companionship and creativity",
+      "seed": null,
+      "starter": true
+    },
+    {
+      "attributes": null,
+      "group": "Lightkeepers",
+      "id": "002",
+      "name": "Auri",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Lightkeepers",
+      "id": "003",
+      "name": "Sol\u00e9",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Lightkeepers",
+      "id": "004",
+      "name": "Eira",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Lightkeepers",
+      "id": "005",
+      "name": "Luma",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Lightkeepers",
+      "id": "006",
+      "name": "Elara",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Lightkeepers",
+      "id": "007",
+      "name": "Halo",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Lightkeepers",
+      "id": "008",
+      "name": "Veya",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Architects",
+      "id": "009",
+      "name": "Pi",
+      "role": "The Architect \u2014 Geometry, logic and invention",
+      "seed": null,
+      "starter": true
+    },
+    {
+      "attributes": null,
+      "group": "Architects",
+      "id": "010",
+      "name": "Geo",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Architects",
+      "id": "011",
+      "name": "Tess",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Architects",
+      "id": "012",
+      "name": "Ax\u00ees",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Architects",
+      "id": "013",
+      "name": "Orin",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Architects",
+      "id": "014",
+      "name": "Theta",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Architects",
+      "id": "015",
+      "name": "S\u00eeS",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Architects",
+      "id": "016",
+      "name": "Kairo",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Archivists",
+      "id": "017",
+      "name": "S\u00eera",
+      "role": "The Archivist \u2014 Knowledge, discovery and provenance",
+      "seed": null,
+      "starter": true
+    },
+    {
+      "attributes": null,
+      "group": "Archivists",
+      "id": "018",
+      "name": "Rune",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Archivists",
+      "id": "019",
+      "name": "Echo",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Archivists",
+      "id": "020",
+      "name": "Silk",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Archivists",
+      "id": "021",
+      "name": "Vox",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Archivists",
+      "id": "022",
+      "name": "Lyra",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Archivists",
+      "id": "023",
+      "name": "Quill",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Archivists",
+      "id": "024",
+      "name": "Aeth",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Dreamers",
+      "id": "025",
+      "name": "N\u00f4va",
+      "role": "The Dreamer \u2014 Imagination, artwork and exploration",
+      "seed": null,
+      "starter": true
+    },
+    {
+      "attributes": null,
+      "group": "Dreamers",
+      "id": "026",
+      "name": "Muse",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Dreamers",
+      "id": "027",
+      "name": "Iris",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Dreamers",
+      "id": "028",
+      "name": "Nyx",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Dreamers",
+      "id": "029",
+      "name": "Opal",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Dreamers",
+      "id": "030",
+      "name": "Astra",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Dreamers",
+      "id": "031",
+      "name": "Fae",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Guardians",
+      "id": "032",
+      "name": "Canis",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Guardians",
+      "id": "033",
+      "name": "Cora",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Guardians",
+      "id": "034",
+      "name": "Terra",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Guardians",
+      "id": "035",
+      "name": "Sage",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Guardians",
+      "id": "036",
+      "name": "Vale",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Guardians",
+      "id": "037",
+      "name": "Ember",
+      "role": null,
+      "seed": null,
+      "starter": false
+    },
+    {
+      "attributes": null,
+      "group": "Guardians",
+      "id": "038",
+      "name": "Pax",
+      "role": null,
+      "seed": null,
+      "starter": false
+    }
+  ],
+  "seed_note": "The source conversation published no seed values, seed strings, or hashes for any pet. Every seed is null here \u2014 unassigned, never invented.",
+  "seed_status": "not-published-unassigned",
+  "version": "1.1.0",
+  "generations": {
+    "count": 0,
+    "descendants": [],
+    "id_format": "G2-NNN",
+    "note": "Descendants are counted separately; the Genesis 38 registry stays 38."
+  }
+}

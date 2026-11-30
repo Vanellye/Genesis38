@@ -32,7 +32,8 @@
 <p class="law" id="law">Evolution without erasure. Invention without absorption. Wisdom without domination.</p>
 <nav>
   <a href="#settings">Settings</a><a href="#roster">Roster</a><a href="#starters">Starters</a>
-  <a href="#worlds">Worlds</a><a href="#tools">Tools</a><a href="#status">Status</a><a href="#phix">PHIX</a>
+  <a href="#worlds">Worlds</a><a href="#tools">Tools</a><a href="#abilities">Abilities</a><a href="#generations">Generations</a>
+  <a href="#status">Status</a><a href="#phix">PHIX</a>
 </nav>
 <p id="load-error" class="status"><span class="note">Note:</span> the settings and registry files could not be loaded in this view (they load over HTTP, e.g. once published on GitHub Pages). The values below are the published defaults.</p>
 
@@ -64,12 +65,13 @@
 </section>
 
 <section id="worlds">
-<h2>The Four Worlds</h2>
+<h2>The Worlds</h2>
 <ul id="worlds-list">
   <li><b>Vœ Dimension</b> — Exploration and discovery.</li>
   <li><b>Wisdom Gardens</b> — Experience-based digital learning.</li>
   <li><b>DIG Sanctuary</b> — Research and knowledge preservation.</li>
   <li><b>CANIS Haven</b> — Companionship and cooperative development.</li>
+  <li><b>The Invention Fields</b> — Making, first light, and new things. <span class="note">Proposal — new invention.</span></li>
 </ul>
 </section>
 
@@ -85,12 +87,30 @@
 </ul>
 </section>
 
+<section id="abilities">
+<h2>Abilities <span class="tag">· New invention — Proposal</span></h2>
+<p class="tag">Invented in the studio 2026-11-30 at Ashley's direction — not from the conversation. Earned, never assigned: a pet unlocks its group's signature ability when its wisdom reaches 25% through learning rounds.</p>
+<ul id="abilities-list">
+  <li><b>Kindle (Lightkeepers)</b> — Share what was learned with another pet; the teaching is recorded in both pets' journals. Unlocks at Wisdom 25%.</li>
+  <li><b>Raise (Architects)</b> — Build a structure from what was learned; the structure is recorded. Unlocks at Wisdom 25%.</li>
+  <li><b>Bind (Archivists)</b> — Preserve a learning as a bound record. Unlocks at Wisdom 25%.</li>
+  <li><b>Drift (Dreamers)</b> — Dream a new path; propose a new route between worlds. Unlocks at Wisdom 25%.</li>
+  <li><b>Ward (Guardians)</b> — Protect an identity; mark a record as protected. Unlocks at Wisdom 25%.</li>
+</ul>
+</section>
+
+<section id="generations">
+<h2>Generations <span class="tag">· New invention — Proposal</span></h2>
+<p>Descendants of the 38 pets, invented in the studio 2026-11-30. A descendant gets an ID like G2-001, a chosen name, and a recorded parent — no orphans. It inherits its parent's group and signature ability as a latent trait that unlocks at 25% wisdom, starts at Wisdom 0% and Identity stability 100%, and learns in the same rounds. Descendants are counted separately; the Genesis 38 count stays 38.</p>
+<p class="tag" id="generations-count">Descendants so far: 0</p>
+</section>
+
 <section id="status">
 <h2>Honest Status</h2>
 <div class="status" id="status-list">
 <p><span class="fact">Fact:</span> The source conversation published no seed values, no registry contents, and no application files. Each pet's seed is therefore <b>not published — unassigned</b>; the registry is keyed by the 001–038 IDs.</p>
 <p><span class="fact">Fact:</span> The @Pets plugin was not located or verified. DIG and CANIS are local adapters, not authenticated external services.</p>
-<p><span class="fact">Fact:</span> The proposed Vercel address (genesis38-meta-infusions.vercel.app) returns 404 DEPLOYMENT_NOT_FOUND. The Genesis38 repository holds only a README saying "Pets". This page is the publishable fix: pushed to the repo with Pages enabled, it makes this address live.</p>
+<p><span class="fact">Fact:</span> The proposed Vercel address (genesis38-meta-infusions.vercel.app) returns 404 DEPLOYMENT_NOT_FOUND. The six files of this package were published to the Genesis38 repository on 2026-11-30 (commits 1ba6d249 and da7599ec); GitHub Pages is not yet enabled, so this address still does not render the page.</p>
 <p><span class="note">Conversation claim, not independently verified:</span> the conversation reports the application "built" with engine verification PASS, and an autonomous edition with 14 test rounds and 526 experience events, engine verification PASS. No files were retrievable to check those claims against.</p>
 </div>
 </section>
@@ -102,14 +122,14 @@
   <li><b>preserve_original</b> — PASS. Nothing modified; the repo and conversation were read only.</li>
   <li><b>unique_child_id</b> — PASS. IDs 001–038, no duplicates.</li>
   <li><b>require_parent</b> — PASS. Every pet traces to the Genesis 38 registry and the four starters.</li>
-  <li><b>require_authorization_for_remote_write</b> — HELD. No push, Pages enablement, or deployment was performed; these files are prepared, not pushed.</li>
+  <li><b>require_authorization_for_remote_write</b> — AUTHORIZED THEN PERFORMED. The push happened 2026-11-30 in two normal commits (1ba6d249, da7599ec). Pages enablement is still held for review.</li>
   <li><b>verify_before_claiming_activation</b> — PASS. Nothing is claimed live until these files are pushed, Pages is enabled, and the address is verified rendering.</li>
 </ul>
 </section>
 
 <footer>
 <p>Architecture: <code>pet-settings.json</code> (ChatGPT population settings) · <code>registry.json</code> (the 38 pets) · <code>index.html</code> (presentation — reads the two JSON files) · <code>verify.py</code> + <code>.github/workflows/verify.yml</code> (verification). Data, presentation, and verification are separate; nothing is duplicated between them.</p>
-<p>Provenance: ChatGPT conversation "Create New Pets" (shared chat, Today 1:06 PM, 6 user messages / 5 replies); github.com/vanellyetm-ux/Genesis38 (README only, 1 commit 98ea02f, Nov 30 2026); Vercel and GitHub Pages addresses checked 2026-11-30 and found 404. Files prepared in Muse; not deployed.</p>
+<p>Provenance: ChatGPT conversation "Create New Pets" (shared chat, Today 1:06 PM, 6 user messages / 5 replies); github.com/vanellyetm-ux/Genesis38 (7 files after the 2026-11-30 publish, commits 1ba6d249 + da7599ec); Vercel address checked 2026-11-30 and found 404; GitHub Pages not yet enabled. Package version 1.1.0, prepared in Muse; not deployed.</p>
 </footer>
 </main>
 <script>
@@ -148,11 +168,16 @@
       return line;
     }).join("");
     document.getElementById("worlds-list").innerHTML = settings.environment.worlds.map(function (w) {
-      return "<li><b>" + esc(w.name) + "</b> — " + esc(w.focus) + ".</li>";
+      return "<li><b>" + esc(w.name) + "</b> — " + esc(w.focus) + "." + (w.origin === "invention-2026-11-30" ? " <span class=\"note\">Proposal — new invention.</span>" : "") + "</li>";
     }).join("");
     document.getElementById("tools-list").innerHTML = Object.keys(settings.tools).map(function (t) {
       return "<li><b>" + esc(t) + "</b> — " + esc(settings.tools[t]) + ".</li>";
     }).join("");
+    document.getElementById("abilities-list").innerHTML = Object.keys(settings.abilities).map(function (g) {
+      var a = settings.abilities[g];
+      return "<li><b>" + esc(a.name) + " (" + esc(g) + ")</b> — " + esc(a.description) + " Unlocks at Wisdom " + a.unlock_wisdom + "%.</li>";
+    }).join("");
+    document.getElementById("generations-count").textContent = "Descendants so far: " + registry.generations.count;
   }).catch(function () {
     document.getElementById("load-error").style.display = "block";
   });

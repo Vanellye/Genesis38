@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Verify the Genesis 38 settings and registry.
+"""Verify the Genesis 38 settings and registry (v1.1.0).
 
 Checks only what the verified sources establish: the ChatGPT conversation
-"Create New Pets" (2026-11-30), the Genesis38 repo read, and the Vercel /
-GitHub Pages 404 checks. It does not verify the conversation's own claims
+"Create New Pets" (2026-11-30), the Genesis38 repo read and publish, and the
+Vercel / GitHub Pages 404 checks. The v1.1.0 additions (fifth world,
+abilities, generations) are checked as labelled inventions from 2026-11-30,
+not as conversation facts. It does not verify the conversation's own claims
 (application "built" PASS; autonomous edition 14 rounds / 526 events PASS) —
 those are recorded as claims, not facts.
 """
@@ -26,6 +28,7 @@ def main():
     registry = json.loads((HERE / "registry.json").read_text())
 
     check("settings: name is Genesis 38", settings.get("name") == "Genesis 38")
+    check("settings: version 1.1.0", settings.get("version") == "1.1.0")
     check("settings: population is 38",
           settings["population"]["initial"] == 38)
     check("settings: evolution is adaptive personalities evolving wisdom",
@@ -33,12 +36,30 @@ def main():
           and settings["evolution"]["mode"] == "evolving-wisdom")
     check("settings: living environment is interdimensional habitat",
           settings["environment"]["living"] == "interdimensional-habitat")
-    check("settings: four worlds",
-          len(settings["environment"]["worlds"]) == 4)
+    worlds = settings["environment"]["worlds"]
+    check("settings: five worlds (4 conversation + Invention Fields)",
+          len(worlds) == 5
+          and [w["name"] for w in worlds][:4]
+          == ["Vœ Dimension", "Wisdom Gardens", "DIG Sanctuary", "CANIS Haven"]
+          and worlds[4]["name"] == "The Invention Fields"
+          and worlds[4].get("origin") == "invention-2026-11-30")
     check("settings: six tools", len(settings["tools"]) == 6)
     check("settings: law present",
           settings["law"].startswith("Evolution without erasure"))
+    abilities = settings.get("abilities", {})
+    check("settings: five abilities, unlock at Wisdom 25%",
+          len(abilities) == 5
+          and {g: a["name"] for g, a in abilities.items()}
+          == {"Lightkeepers": "Kindle", "Architects": "Raise",
+              "Archivists": "Bind", "Dreamers": "Drift", "Guardians": "Ward"}
+          and all(a["unlock_wisdom"] == 25 for a in abilities.values()))
+    gens = settings.get("generations", {})
+    check("settings: generations G2-NNN, counted separately",
+          gens.get("id_format") == "G2-NNN"
+          and gens.get("counted_separately") is True
+          and gens.get("start") == {"wisdom": 0, "identity_stability": 100})
 
+    check("registry: version 1.1.0", registry.get("version") == "1.1.0")
     pets = registry["pets"]
     check("registry: 38 pets", len(pets) == 38,
           f"found {len(pets)}")
@@ -63,6 +84,9 @@ def main():
     check("registry: every seed unassigned (none published)",
           all(p["seed"] is None for p in pets),
           "seed_status=" + registry.get("seed_status", "?"))
+    check("registry: generations empty, counted separately",
+          registry["generations"]["count"] == 0
+          and registry["generations"]["descendants"] == [])
 
     if failures:
         print(f"\nVERIFY FAILED: {len(failures)} check(s)")

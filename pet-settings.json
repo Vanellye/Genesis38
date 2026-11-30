@@ -1,1 +1,120 @@
-{"environment":{"living":"interdimensional-habitat","worlds":[{"focus":"Exploration and discovery","name":"Vœ Dimension"},{"focus":"Experience-based digital learning","name":"Wisdom Gardens"},{"focus":"Research and knowledge preservation","name":"DIG Sanctuary"},{"focus":"Companionship and cooperative development","name":"CANIS Haven"}]},"evolution":{"cycle":"Learning is cumulative, attributable and reversible. Original identities remain intact.","mode":"evolving-wisdom","system":"adaptive-personalities"},"integrations":{"deployment":"not-deployed","dig_canis":"local-adapters","pages_status":"404 site-not-published","pages_url":"https://vanellyetm-ux.github.io/Genesis38/","pets_plugin":"not-located","repo_status":"readme-only","repo_url":"https://github.com/vanellyetm-ux/Genesis38","vercel_status":"404 DEPLOYMENT_NOT_FOUND","vercel_url":"https://genesis38-meta-infusions.vercel.app"},"kind":"pet-population-settings","law":"Evolution without erasure. Invention without absorption. Wisdom without domination.","name":"Genesis 38","population":{"identity_preservation":"required","initial":38,"options_considered":[4,8,12,24]},"source":{"chatgpt_replies":5,"conversation":"Create New Pets","date":"2026-11-30","url":"https://chatgpt.com/share/6b0dcea9-c278-83e9-86cc-b9a00b5884ee","user_messages":6},"tools":{"CANIS.tool":"Cooperative learning, companionship and communication","DIG.tool":"Discovery, indexing, source grounding and record preservation","Drive Slow":"Deliberate evolution, ethical validation and reversible changes","Pet Seedy":"Original identity, unique seeds and registry management","Vœ Code":"Authorized traversal between virtual worlds","WAVA":"Independent verification of recorded changes"},"version":"1.0.0"}
+{
+  "environment": {
+    "living": "interdimensional-habitat",
+    "worlds": [
+      {
+        "focus": "Exploration and discovery",
+        "name": "V\u0153 Dimension",
+        "origin": "conversation"
+      },
+      {
+        "focus": "Experience-based digital learning",
+        "name": "Wisdom Gardens",
+        "origin": "conversation"
+      },
+      {
+        "focus": "Research and knowledge preservation",
+        "name": "DIG Sanctuary",
+        "origin": "conversation"
+      },
+      {
+        "focus": "Companionship and cooperative development",
+        "name": "CANIS Haven",
+        "origin": "conversation"
+      },
+      {
+        "name": "The Invention Fields",
+        "focus": "Making, first light, and new things",
+        "origin": "invention-2026-11-30"
+      }
+    ]
+  },
+  "evolution": {
+    "cycle": "Learning is cumulative, attributable and reversible. Original identities remain intact.",
+    "mode": "evolving-wisdom",
+    "system": "adaptive-personalities"
+  },
+  "integrations": {
+    "deployment": "not-deployed",
+    "dig_canis": "local-adapters",
+    "pages_status": "files-published-pages-not-enabled",
+    "pages_url": "https://vanellyetm-ux.github.io/Genesis38/",
+    "pets_plugin": "not-located",
+    "repo_status": "published-7-files",
+    "repo_url": "https://github.com/vanellyetm-ux/Genesis38",
+    "vercel_status": "404 DEPLOYMENT_NOT_FOUND",
+    "vercel_url": "https://genesis38-meta-infusions.vercel.app"
+  },
+  "kind": "pet-population-settings",
+  "law": "Evolution without erasure. Invention without absorption. Wisdom without domination.",
+  "name": "Genesis 38",
+  "population": {
+    "identity_preservation": "required",
+    "initial": 38,
+    "options_considered": [
+      4,
+      8,
+      12,
+      24
+    ]
+  },
+  "source": {
+    "chatgpt_replies": 5,
+    "conversation": "Create New Pets",
+    "date": "2026-11-30",
+    "url": "https://chatgpt.com/share/6b0dcea9-c278-83e9-86cc-b9a00b5884ee",
+    "user_messages": 6
+  },
+  "tools": {
+    "CANIS.tool": "Cooperative learning, companionship and communication",
+    "DIG.tool": "Discovery, indexing, source grounding and record preservation",
+    "Drive Slow": "Deliberate evolution, ethical validation and reversible changes",
+    "Pet Seedy": "Original identity, unique seeds and registry management",
+    "V\u0153 Code": "Authorized traversal between virtual worlds",
+    "WAVA": "Independent verification of recorded changes"
+  },
+  "version": "1.1.0",
+  "abilities": {
+    "Lightkeepers": {
+      "name": "Kindle",
+      "description": "Share what was learned with another pet; the teaching is recorded in both pets' journals.",
+      "unlock_wisdom": 25
+    },
+    "Architects": {
+      "name": "Raise",
+      "description": "Build a structure from what was learned; the structure is recorded.",
+      "unlock_wisdom": 25
+    },
+    "Archivists": {
+      "name": "Bind",
+      "description": "Preserve a learning as a bound record.",
+      "unlock_wisdom": 25
+    },
+    "Dreamers": {
+      "name": "Drift",
+      "description": "Dream a new path; propose a new route between worlds.",
+      "unlock_wisdom": 25
+    },
+    "Guardians": {
+      "name": "Ward",
+      "description": "Protect an identity; mark a record as protected.",
+      "unlock_wisdom": 25
+    }
+  },
+  "abilities_origin": "invention-2026-11-30",
+  "generations": {
+    "enabled": true,
+    "id_format": "G2-NNN",
+    "inherits": [
+      "group",
+      "signature ability as latent trait"
+    ],
+    "unlock_wisdom": 25,
+    "start": {
+      "wisdom": 0,
+      "identity_stability": 100
+    },
+    "counted_separately": true,
+    "origin": "invention-2026-11-30"
+  }
+}
