@@ -142,7 +142,17 @@
 <button type="button" data-care="rest">Rest</button>
 <button type="button" data-care="teach">Teach / explore</button>
 </div>
-<p class="muted">Care actions update local wellbeing meters and the journal on this device. They do not claim biological needs or remote AI actions.</p>
+<div class="pet-actions" aria-label="Give a treat">
+<label for="pet-treat">Choose a treat</label>
+<select id="pet-treat" aria-label="Choose a treat">
+<option value="berry">Moonberry bite</option>
+<option value="carrot">Crunchy carrot</option>
+<option value="biscuit">Honey-oat biscuit</option>
+<option value="mint">Mint leaf nibble</option>
+</select>
+<button type="button" id="give-treat">Give treat</button>
+</div>
+<p class="muted">Treats are virtual companion rewards. Care actions update local wellbeing meters and the journal on this device. They do not claim biological needs or remote AI actions.</p>
 <h3>Companion info feed</h3>
 <ul id="companion-feed" class="feed-list" aria-live="polite"></ul>
 </section>
@@ -269,9 +279,11 @@
     if(action==="play"){s.happiness=clamp(s.happiness+22);s.energy=clamp(s.energy-12);msg="Played together";}
     if(action==="rest"){s.energy=clamp(s.energy+25);msg="Took a quiet rest";}
     if(action==="teach"){s.wisdom=clamp(s.wisdom+3);s.happiness=clamp(s.happiness+4);msg="Completed a small learning round";}
+    if(action==="treat"){var treat=$("pet-treat").value;var treats={berry:"Moonberry bite",carrot:"Crunchy carrot",biscuit:"Honey-oat biscuit",mint:"Mint leaf nibble"};s.happiness=clamp(s.happiness+12);s.hunger=clamp(s.hunger+10);s.treats=(s.treats||0)+1;msg="Enjoyed a "+treats[treat]+" treat";}
     s.care++;log(msg);render();
   }
   $("pet-picker").addEventListener("change",function(e){selected=e.target.value;render()});
+  $("give-treat").addEventListener("click",function(){care("treat")});
   $("pet-follow").addEventListener("click",function(){var p=roster.find(function(x){return x.id===selected});$("float-pet-name").textContent=p.name;$("pet-pop").classList.add("open")});
   document.querySelectorAll("[data-care]").forEach(function(b){b.addEventListener("click",function(){care(b.getAttribute("data-care"))})});
   $("pet-bubble").addEventListener("click",function(){$("pet-pop").classList.toggle("open")});
