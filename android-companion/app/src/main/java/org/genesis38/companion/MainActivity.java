@@ -15,6 +15,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.concurrent.ExecutorService;
@@ -78,7 +80,7 @@ public final class MainActivity extends Activity {
         root.addView(button("Cloud AI — review consent",this::showCloudConsent));
         root.addView(label("PRIVACY",16));
         root.addView(label("Text documents are saved on-device in app-private storage. Local keyword search makes no network request. The local model endpoint receives only the question and selected excerpts. This app does not request microphone, contacts, location or broad file permissions.",10));
-        TextView version=label("Genesis38 · Android "+Build.VERSION.SDK_INT+" · "+BuildConfig.VERSION_NAME,9);root.addView(version);
+        TextView version=label("Genesis38 · Android "+Build.VERSION.SDK_INT+" · R&D build",9);root.addView(version);
         scroller.addView(root);setContentView(scroller);
     }
 
