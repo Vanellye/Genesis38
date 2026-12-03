@@ -1,19 +1,21 @@
-# Genesis38 Companion
+# Genesis38 Companion Atelier (Android)
 
-Native Android companion shell based on the published Genesis38 registry (38 characters, five groups).
+Native Android test application using the official Genesis38 roster (38 identities across five groups).
 
-## Companion interaction
-- Select any published companion from the launcher roster.
-- Animal emoji are display avatars only; the published names and group identities remain unchanged.
-- Drag the floating companion across the screen. Tap it to open its companion panel.
-- Feed, groom, play, rest, teach, and treat controls update local care meters.
-- Grant **Display over other apps** to show the floating companion. Stop the service from the launcher at any time.
+## Companion
+- Select any registered character; the floating overlay supports drag, tap, care, play and treat interactions.
+- Animal faces are display-only avatar choices; published identity names and groups remain unchanged.
+- Display-over-other-apps permission is user-granted and can be revoked; stop the foreground companion from the app.
 
-## Local file inbox
-- Use **Add files to local AI inbox** or the shortcut in the floating panel.
-- Android's document picker accepts one or multiple files.
-- The app records user-granted content URI references and shows the selected file names. It does not read file contents into a model or upload them in this build.
-- A local inference adapter remains a separate integration gate and must bind only to an explicitly configured on-device runtime. Cloud/network execution stays disabled unless separately authorized.
+## Local knowledge and AI
+- Import TXT, Markdown, CSV, JSON, XML, HTML and LOG documents using Android's document picker.
+- Extracted text is copied into app-private storage under the app sandbox (not a public folder or cloud bucket).
+- Offline keyword search operates entirely on the device and lists source filenames with excerpts.
+- Configure an OpenAI-compatible local endpoint (e.g. Ollama's local HTTP server) and model name. The app sends only the question and matching excerpts to that configured endpoint. The local model runtime must be reachable from the Android device; use the device/LAN address rather than localhost when the runtime runs on a different computer.
+- Cloud AI is intentionally not connected in this build. The cloud button explains the missing secure gateway and sends no content. A future cloud integration must use a server-side credential and an explicit consent boundary.
 
 ## Build and privacy
-Use JDK 17 and Android SDK 35: `gradle --no-daemon :app:assembleDebug`. Minimum Android API 26; target API 34. The app requests no microphone, contacts, location, accessibility or broad file-storage permissions.
+- JDK 17 and Android SDK 35: `gradle --no-daemon :app:assembleDebug`.
+- Minimum Android API 26; target API 34.
+- No microphone, contacts, location, accessibility or broad storage permissions are requested.
+- Debug APK artifacts are for R&D only, not a production-signed app.
