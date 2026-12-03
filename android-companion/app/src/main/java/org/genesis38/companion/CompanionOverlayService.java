@@ -84,7 +84,7 @@ public final class CompanionOverlayService extends Service {
         LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(14,14,14,14); box.setBackgroundColor(0xffe6f2e8);
         box.addView(text("Genesis38 · Lûmi",20));
-        status=text(summary()); box.addView(status);
+        status=text(summary(),14); box.addView(status);
         LinearLayout actions=new LinearLayout(this); actions.setOrientation(LinearLayout.VERTICAL);
         addAction(actions,"Feed",()->{hunger=clamp(hunger+24);happiness=clamp(happiness+5);});
         addAction(actions,"Pamper / groom",()->{clean=clamp(clean+28);happiness=clamp(happiness+10);});
