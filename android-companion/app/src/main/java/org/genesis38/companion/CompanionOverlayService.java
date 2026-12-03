@@ -25,7 +25,7 @@ public final class CompanionOverlayService extends Service {
     private View bubble;
     private View panel;
     private WindowManager.LayoutParams bubbleParams;
-    private int hunger = 70, happiness = 70, clean = 70, energy = 70, wisdom = 0;
+    private int hunger = 70, happiness = 70, clean = 70, energy = 70, wisdom = 0, treats = 0;
     private TextView status;
 
     @Override public void onCreate() {
@@ -91,6 +91,9 @@ public final class CompanionOverlayService extends Service {
         addAction(actions,"Play",()->{happiness=clamp(happiness+22);energy=clamp(energy-12);});
         addAction(actions,"Rest",()->energy=clamp(energy+25));
         addAction(actions,"Teach / explore",()->{wisdom=clamp(wisdom+3);happiness=clamp(happiness+4);});
+        addAction(actions,"Give moonberry treat",()->{treats++;hunger=clamp(hunger+10);happiness=clamp(happiness+12);});
+        addAction(actions,"Give crunchy carrot",()->{treats++;hunger=clamp(hunger+10);happiness=clamp(happiness+12);});
+        addAction(actions,"Give honey-oat biscuit",()->{treats++;hunger=clamp(hunger+10);happiness=clamp(happiness+12);});
         addAction(actions,"Close",()->{if(panel!=null){window.removeView(panel);panel=null;}});
         box.addView(actions);
         panel=box; WindowManager.LayoutParams p=params(280,WindowManager.LayoutParams.WRAP_CONTENT);
@@ -101,7 +104,7 @@ public final class CompanionOverlayService extends Service {
         parent.addView(b);
     }
     private String summary() {
-        return String.format(Locale.US,"Hunger %d%% · Happiness %d%% · Clean %d%% · Energy %d%% · Wisdom %d%%",hunger,happiness,clean,energy,wisdom);
+        return String.format(Locale.US,"Hunger %d%% · Happiness %d%% · Clean %d%% · Energy %d%% · Wisdom %d%% · Treats %d",hunger,happiness,clean,energy,wisdom,treats);
     }
     private int clamp(int n){return Math.max(0,Math.min(100,n));}
     @Override public int onStartCommand(Intent intent,int flags,int startId){return START_STICKY;}
