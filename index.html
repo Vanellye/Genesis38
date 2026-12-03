@@ -69,7 +69,7 @@
 
 <section id="roster">
 <h2>The Roster <span class="tag" id="roster-count">· 38 pets</span></h2>
-<div id="roster"></div>
+<div id="roster-list"></div>
 </section>
 
 <section id="starters">
@@ -205,7 +205,7 @@
       "<dt>Wisdom cycle</dt><dd>" + esc(settings.evolution.cycle) + "</dd>";
     var groups = {};
     registry.pets.forEach(function (p) { (groups[p.group] = groups[p.group] || []).push(p); });
-    document.getElementById("roster").innerHTML = Object.keys(groups).map(function (g) {
+    document.getElementById("roster-list").innerHTML = Object.keys(groups).map(function (g) {
       return '<div class="card"><h3>' + esc(g) + " (" + groups[g].length + ")</h3><ul>" +
         groups[g].map(function (p) {
           return "<li>" + p.id + " " + esc(p.name) + (p.starter ? " · starter" : "") + "</li>";
