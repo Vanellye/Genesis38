@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827"><title>Genesis38 · Creature Atelier</title><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./quantum-lab.css"></head><body>
+<header><div><p class="eyebrow">GENESIS 38 / INDEPENDENT CREATURE INTELLIGENCE</p><h1>Creature Atelier</h1><p>Every creation has its own identity, memory, and AI subagent.</p></div><div class="toptools"><span id="modelState" class="pill">LOCAL AI NOT CHECKED</span><a class="secondary" href="#quantum-lab">Quantum Lab</a><button id="unify" class="secondary">Unified: off</button></div></header>
+<main><aside class="panel"><h2>Creature garden <small id="count"></small></h2><input id="search" placeholder="Find a creature"><div id="creatures"></div></aside>
+<section class="center"><section class="panel identity"><div id="avatar" class="avatar">🦊</div><div class="grow"><small id="petId">CREATURE 001</small><h2 id="petName">Lûmi</h2><p id="petBio">Loading…</p><div id="tags"></div></div><button id="floatPet" class="secondary">Float creature</button></section>
+<section class="panel"><div class="row"><div><small>DEDICATED SUBAGENT</small><h2 id="agentName">Lûmi · Mind</h2></div><span class="pill" id="agentRole">Companion</span></div><div id="chat" class="chat" aria-live="polite"></div><div class="compose"><textarea id="message" rows="2" placeholder="Talk with this creature's subagent…"></textarea><button id="send">Send</button></div><div class="row tools"><label class="secondary filelabel">Add local files<input id="files" type="file" multiple accept=".txt,.md,.csv,.json,.log,text/*"></label><span id="fileStatus">Local inbox empty</span><button id="test" class="secondary">Test local AI</button></div></section>
+<section class="panel"><div class="row"><h2>Local intelligence</h2><span class="pill">DEVICE FIRST</span></div><label>Model endpoint<input id="endpoint" value="http://127.0.0.1:11434/v1/chat/completions"></label><label>Model name<input id="model" value="llama3.2"></label><p class="hint">A local inference server must be installed and running. Android uses the native network bridge; browser use requires the server to allow this page's origin. No Floot or cloud account is required.</p><div id="diagnostic" class="diagnostic">Not tested.</div></section></section>
+<aside class="panel"><div class="row"><h2>Subagent constellation</h2><span id="agentCount" class="pill">38 agents</span></div><p class="hint">Every creature owns a distinct persistent agent. Add specialists to unified collaboration.</p><button id="rosterOpen" class="secondary">Open specialist roster</button><div id="agents" class="agents"></div><div class="divider"></div><h3>Unified collaboration</h3><p class="hint">Ask the selected creature and up to four specialist agents to work together.</p><label class="check"><input id="unifiedCheck" type="checkbox"> Collaborate on next message</label><div id="specialists"></div></aside><section id="quantum-lab" class="panel" style="grid-column:1/-1">
+<h2>Quantum Lab <small>· circuit studio</small></h2>
+<p class="hint">Build quantum circuits, inspect statevectors and sample measurement outcomes. Run locally, export OpenQASM, or use your own Quantinuum Nexus connection.</p>
+<div class="q-warning"><b>Evidence boundary:</b> Local results are classical statevector simulations of ideal quantum circuits. They are not quantum-hardware measurements and do not include device noise.</div>
+<div class="q-grid">
+<div class="q-panel">
+<h3>1 · Build a circuit</h3>
+<div class="q-toolbar">
+<label class="q-field">Qubits <select id="q-qubits"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label class="q-field">Control <select id="q-control"><option value="0">q0</option><option value="1">q1</option></select></label>
+<label class="q-field">Target <select id="q-target"><option value="0">q0</option><option value="1" selected>q1</option></select></label>
+<label class="q-field">Angle ° <input id="q-angle" type="number" min="-360" max="360" value="90" step="15" style="width:78px"></label>
+</div>
+<p class="hint">Single-qubit gates apply to Target. CX, CZ and SWAP use Control and Target.</p>
+<div class="q-gates"><button type="button" data-gate="H">H</button><button type="button" data-gate="X">X</button><button type="button" data-gate="Y">Y</button><button type="button" data-gate="Z">Z</button><button type="button" data-gate="S">S</button><button type="button" data-gate="T">T</button></div>
+<div class="q-gates" style="margin-top:.45rem"><button type="button" data-gate="RX">RX</button><button type="button" data-gate="RY">RY</button><button type="button" data-gate="RZ">RZ</button><button type="button" data-gate="CX">CX</button><button type="button" data-gate="CZ">CZ</button><button type="button" data-gate="SWAP">SWAP</button></div>
+<div class="q-toolbar" style="margin-top:.7rem"><b id="q-gate-count" class="tag">0 gates</b><button type="button" id="q-undo" class="secondary">Undo</button><button type="button" id="q-clear" class="secondary">Clear</button></div>
+<div id="q-circuit" class="q-circuit" aria-label="Circuit wires and gates"></div>
+<h3>2 · Run local simulation</h3>
+<div class="q-toolbar"><label class="q-field">Shots <input id="q-shots" type="number" min="1" max="100000" value="1024" style="width:110px"></label><label class="q-field">Seed <input id="q-seed" type="number" value="38" style="width:90px"></label><button type="button" id="q-run">Run local simulation</button><button type="button" id="q-export" class="secondary">Export OpenQASM</button></div>
+<p id="q-status" class="q-status" role="status" aria-live="polite">Ready. Add gates, then run a local simulation.</p>
+</div>
+<div class="q-panel"><h3>3 · Measurement results</h3><div id="q-bars"></div><pre id="q-results" class="q-results">Run a circuit to inspect measurement counts and statevector amplitudes.</pre></div>
+</div>
+<div class="q-panel" style="margin-top:1rem">
+<h3>4 · Quantinuum Nexus connection (optional)</h3>
+<p class="hint">The browser never stores Nexus credentials. Run the local Python bridge from your own device and authenticate through the official qnexus flow.</p>
+<div class="q-toolbar"><label class="q-field" style="flex:1;min-width:220px">Local bridge URL <input id="q-bridge" type="url" value="http://127.0.0.1:8765" autocomplete="off"></label><label class="q-field">Backend class <select id="q-backend"><option value="emulator" selected>Quantinuum emulator</option><option value="hardware">Quantum hardware</option></select></label><button type="button" id="q-bridge-test" class="secondary">Test bridge</button><button type="button" id="q-nexus-run">Run through Nexus</button></div>
+<label style="display:flex;gap:.55rem;align-items:flex-start;margin-top:.7rem"><input type="checkbox" id="q-hardware-approval"> I explicitly approve a hardware submission for this circuit. This may consume quota or incur charges.</label>
+<p class="hint">Hardware additionally requires a hardware device configured by the operator, a server-side opt-in, this per-job approval and a confirmation dialog.</p>
+<p class="q-docs hint">Setup: <a href="./QUANTUM_LAB.md">Quantum Lab instructions</a> · <a href="https://docs.quantinuum.com/nexus/" target="_blank" rel="noopener">Quantinuum Nexus documentation</a>.</p>
+</div>
+</section>
+</main>
+<div id="floats"></div><dialog id="roster"><div class="row"><h2>Engineering & creative specialist roster</h2><button id="rosterClose" class="secondary">Close</button></div><div id="rosterList" class="roster"></div></dialog><footer>Local-first · private by default · software personas, not claims of sentience · external actions require human approval.</footer><script src="./quantum-simulator.js"></script>
+<script src="./quantum-lab.js"></script>
+<script src="./app.js" defer></script></body></html>
