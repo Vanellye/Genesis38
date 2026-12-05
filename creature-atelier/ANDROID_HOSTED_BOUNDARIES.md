@@ -22,7 +22,7 @@ This document defines the parity boundary between the hosted Creature Atelier an
 ## Native Android-only capabilities
 
 - The Android foreground service can keep a companion tag above other apps after the user grants Android's Display over other apps permission.
-- The Android system overlay, permission flow, and native floating chat panel are not available to a hosted web page.
+- The Android system-wide overlay, permission flow, and native floating chat panel are not available to a hosted web page.
 - The APK's document picker and native network bridge remain native Android responsibilities.
 - Android's loopback model endpoint points to the phone itself. The APK does not bundle model weights or start a local inference server.
 
