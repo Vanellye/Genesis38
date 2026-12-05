@@ -27,7 +27,8 @@ test('hosted page loads the three APK-parity modules and the current Quantum Lab
 test('service worker caches hosted companion modules', () => {
   const sw = read('service-worker.js');
   for (const file of ['care-atelier.js', 'ethicus.js', 'identity-marks.js']) assert.ok(sw.includes(file));
-  assert.match(sw, /creature-atelier-v3/);\n  assert.ok(sw.includes('quantum-orchestrator.js'));
+  assert.match(sw, /creature-atelier-v3/);
+  assert.ok(sw.includes('quantum-orchestrator.js'));
 });
 
 test('chat persistence preserves the separate care ledger', () => {
