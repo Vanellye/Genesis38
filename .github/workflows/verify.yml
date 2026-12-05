@@ -21,7 +21,13 @@ jobs:
         run: |
           node --check quantum-simulator.js
           node --check quantum-lab.js
+          node --check creature-atelier/app.js
+          node --check creature-atelier/care-atelier.js
+          node --check creature-atelier/ethicus.js
+          node --check creature-atelier/identity-marks.js
       - name: Run quantum simulator tests
         run: node --test test_quantum_simulator.cjs
+      - name: Verify hosted APK parity boundaries
+        run: node --test test_hosted_parity.cjs
       - name: Run Nexus bridge safety tests
         run: python3 -m unittest -v test_quantum_bridge.py
