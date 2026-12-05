@@ -25,7 +25,7 @@ Install in a dedicated Python environment:
 
 Set the device name from devices available in the user's Nexus account and start with an emulator configuration:
 
-    GENESIS38_NEXUS_DEVICE=H2-1E GENESIS38_BACKEND_CLASS=emulator python quantum_bridge.py
+    GENESIS38_NEXUS_DEVICE=H2-1LE GENESIS38_BACKEND_CLASS=emulator python quantum_bridge.py
 
 Then enter http://127.0.0.1:8765 in the bridge field. The Nexus client performs its supported authentication flow. Account access, available device names, quotas and project permissions are controlled by Quantinuum.
 
