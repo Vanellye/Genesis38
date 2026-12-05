@@ -1,6 +1,6 @@
 (function (root) {
   "use strict";
-  const I={re:0,im:1},Z={re:0,im:0};
+  const I={re:1,im:0},Z={re:0,im:0};
   function add(a,b){return {re:a.re+b.re,im:a.im+b.im};}
   function mul(a,b){return {re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re};}
   function scale(a,s){return {re:a.re*s,im:a.im*s};}
