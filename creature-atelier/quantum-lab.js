@@ -4,6 +4,7 @@
   const $=id=>document.getElementById(id),lab=$("quantum-lab");
   if(!lab||!window.GenesisQuantum)return;
   let qubits=2,circuit=[];
+  window.Genesis38QuantumSession=Object.freeze({snapshot:()=>({qubits,circuit:circuit.map(g=>({...g})),qasm:GenesisQuantum.toQasm(qubits,circuit),evidence_class:'simulated'})});
   const controls=$("q-control"),target=$("q-target");
   function status(msg,error){$("q-status").textContent=msg;$("q-status").classList.toggle("error",!!error);}
   function refresh(){
