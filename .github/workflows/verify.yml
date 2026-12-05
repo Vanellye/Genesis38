@@ -13,3 +13,15 @@ jobs:
           python3 verify.py
           python3 -m json.tool pet-settings.json > /dev/null
           python3 -m json.tool registry.json > /dev/null
+      - name: Test local quantum simulator
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check quantum browser scripts
+        run: |
+          node --check quantum-simulator.js
+          node --check quantum-lab.js
+      - name: Run quantum simulator tests
+        run: node --test test_quantum_simulator.cjs
+      - name: Run Nexus bridge safety tests
+        run: python3 -m unittest -v test_quantum_bridge.py

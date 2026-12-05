@@ -1,0 +1,26 @@
+
+#quantum-lab{margin:1.2rem 0;padding:1.1rem;background:linear-gradient(145deg,#102d20,#111c2e);border:1px solid #4a8c77;border-radius:18px}
+#quantum-lab .q-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:1rem}
+#quantum-lab .q-panel{background:#081b17;border:1px solid #315b4c;border-radius:13px;padding:1rem;min-width:0}
+#quantum-lab .q-toolbar,#quantum-lab .q-gates{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+#quantum-lab button,#quantum-lab select,#quantum-lab input{font:inherit}
+#quantum-lab button{background:#1b6548;color:#fff;border:1px solid #65b58b;border-radius:9px;padding:.55rem .75rem;cursor:pointer}
+#quantum-lab button.secondary{background:#172d2a;border-color:#4a7466}
+#quantum-lab button:disabled{opacity:.5;cursor:not-allowed}
+#quantum-lab .q-gates button{min-width:48px}
+#quantum-lab .q-circuit{display:grid;gap:.4rem;margin-top:.8rem;overflow-x:auto}
+#quantum-lab .q-wire{display:flex;align-items:center;gap:.35rem;min-height:42px;border-bottom:1px dashed #365849;min-width:max-content}
+#quantum-lab .q-wire b{width:28px;color:#9dcbb4}
+#quantum-lab .q-gate{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:32px;padding:0 .35rem;border-radius:7px;background:#283d57;border:1px solid #7aa4d2;color:#fff;font:600 .78rem ui-monospace,monospace}
+#quantum-lab .q-empty{color:#9db8a4;font-size:.9rem;padding:.8rem}
+#quantum-lab .q-results{font:.84rem ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#06120f;border-radius:9px;padding:.8rem;min-height:130px}
+#quantum-lab .q-status{font-size:.9rem;color:#b8d9c8;min-height:1.5em}
+#quantum-lab .q-status.error{color:#ffb6a8}
+#quantum-lab .q-warning{border-left:3px solid #e4c47b;padding:.5rem .7rem;background:#292316;color:#f3dca2;border-radius:0 8px 8px 0}
+#quantum-lab .q-bar{display:flex;align-items:center;gap:.55rem;margin:.25rem 0}
+#quantum-lab .q-bar code{width:62px}
+#quantum-lab .q-bar span{height:12px;background:#69c7a3;border-radius:99px;display:block;min-width:1px}
+#quantum-lab .q-field{display:grid;gap:.25rem;font-size:.86rem;color:#a9c9b8}
+#quantum-lab .q-field input,#quantum-lab .q-field select{max-width:100%;background:#071a14;color:#eef8f1;border:1px solid #47725d;border-radius:8px;padding:.5rem}
+#quantum-lab .q-docs a{color:#8be0bc}
+@media(max-width:760px){#quantum-lab .q-grid{grid-template-columns:1fr}#quantum-lab{padding:.75rem}#quantum-lab .q-panel{padding:.75rem}}
