@@ -22,12 +22,15 @@ jobs:
           node --check quantum-simulator.js
           node --check quantum-lab.js
           node --check creature-atelier/quantum-orchestrator.js
+          node --check creature-atelier/quantum-lab.js
           node --check creature-atelier/app.js
           node --check creature-atelier/care-atelier.js
           node --check creature-atelier/ethicus.js
           node --check creature-atelier/identity-marks.js
       - name: Run quantum simulator tests
         run: node --test test_quantum_simulator.cjs
+      - name: Test agent identities and quantum integration
+        run: node --test test_quantum_agent_integration.cjs
       - name: Verify hosted APK parity boundaries
         run: node --test test_hosted_parity.cjs
       - name: Run Nexus bridge safety tests
