@@ -17,6 +17,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Check quantum browser scripts
+        run: |
+          node --check quantum-simulator.js
+          node --check quantum-lab.js
       - name: Run quantum simulator tests
         run: node --test test_quantum_simulator.cjs
       - name: Run Nexus bridge safety tests
