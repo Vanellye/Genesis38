@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Genesis 38 — Pets</title>
+<link rel="stylesheet" href="quantum-lab.css">
 <style>
   :root { color-scheme: dark; }
   body { background:#071f14; color:#e8f2e4; font-family:Georgia,serif; margin:0; padding:2rem 1.2rem; line-height:1.6; }
@@ -171,6 +172,73 @@
   <button type="button" id="pet-bubble" aria-label="Open floating companion">✦</button>
 </div>
 
+<section id="quantum-lab">
+<h2>Quantum Lab <span class="tag">· circuit studio</span></h2>
+<p>Build quantum circuits, inspect statevectors and sample measurement outcomes. Use the local simulator for instant experiments, then export OpenQASM or route a circuit through your own Quantinuum Nexus bridge.</p>
+<div class="q-warning"><b>Evidence boundary:</b> Local results are classical statevector simulations of ideal quantum circuits. They are not quantum-hardware measurements and do not include device noise.</div>
+<div class="q-grid">
+  <div class="q-panel">
+    <h3>1 · Build a circuit</h3>
+    <div class="q-toolbar">
+      <label class="q-field">Qubits
+        <select id="q-qubits"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+      </label>
+      <label class="q-field">Control
+        <select id="q-control"><option value="0">q0</option><option value="1">q1</select>
+      </label>
+      <label class="q-field">Target
+        <select id="q-target"><option value="0">q0</option><option value="1" selected>q1</option></select>
+      </label>
+      <label class="q-field">Rotation angle °
+        <input id="q-angle" type="number" min="-360" max="360" value="90" step="15" style="width:78px">
+      </label>
+    </div>
+    <p class="muted">Single-qubit gates apply to Target. CX, CZ and SWAP use Control and Target.</p>
+    <div class="q-gates" aria-label="Single qubit gates">
+      <button type="button" data-gate="H">H</button><button type="button" data-gate="X">X</button><button type="button" data-gate="Y">Y</button><button type="button" data-gate="Z">Z</button><button type="button" data-gate="S">S</button><button type="button" data-gate="T">T</button>
+    </div>
+    <div class="q-gates" style="margin-top:.45rem" aria-label="Rotation and controlled gates">
+      <button type="button" data-gate="RX">RX</button><button type="button" data-gate="RY">RY</button><button type="button" data-gate="RZ">RZ</button><button type="button" data-gate="CX">CX</button><button type="button" data-gate="CZ">CZ</button><button type="button" data-gate="SWAP">SWAP</button>
+    </div>
+    <div class="q-toolbar" style="margin-top:.7rem">
+      <b id="q-gate-count" class="tag">0 gates</b>
+      <button type="button" id="q-undo" class="secondary">Undo gate</button>
+      <button type="button" id="q-clear" class="secondary">Clear circuit</button>
+    </div>
+    <div id="q-circuit" class="q-circuit" aria-label="Circuit wires and gates"></div>
+    <h3>2 · Run local simulation</h3>
+    <div class="q-toolbar">
+      <label class="q-field">Shots <input id="q-shots" type="number" min="1" max="100000" value="1024" style="width:110px"></label>
+      <label class="q-field">Seed <input id="q-seed" type="number" value="38" style="width:90px"></label>
+      <button type="button" id="q-run">Run local simulation</button>
+      <button type="button" id="q-export" class="secondary">Export OpenQASM</button>
+    </div>
+    <p id="q-status" class="q-status" role="status" aria-live="polite">Ready. Add gates, then run a local simulation.</p>
+  </div>
+  <div class="q-panel">
+    <h3>3 · Measurement results</h3>
+    <div id="q-bars"></div>
+    <pre id="q-results" class="q-results">Run a circuit to inspect measurement counts and statevector amplitudes.</pre>
+  </div>
+</div>
+<div class="q-panel" style="margin-top:1rem">
+  <h3>4 · Quantinuum Nexus connection (optional)</h3>
+  <p class="muted">The browser never stores Nexus credentials. Run the local Python bridge from your own device and authenticate through the official qnexus flow.</p>
+  <div class="q-toolbar">
+    <label class="q-field" style="flex:1;min-width:220px">Local bridge URL
+      <input id="q-bridge" type="url" value="http://127.0.0.1:8765" autocomplete="off">
+    </label>
+    <label class="q-field">Backend class
+      <select id="q-backend"><option value="emulator" selected>Quantinuum emulator</option><option value="hardware">Quantum hardware</option></select>
+    </label>
+    <button type="button" id="q-bridge-test" class="secondary">Test bridge</button>
+    <button type="button" id="q-nexus-run">Run through Nexus</button>
+  </div>
+  <label style="display:flex;gap:.55rem;align-items:flex-start;margin-top:.7rem"><input type="checkbox" id="q-hardware-approval"> I explicitly approve a hardware submission for this circuit. This may consume quota or incur charges.</label>
+  <p class="muted">Hardware remains disabled by default on the bridge. It additionally requires a hardware device configured by the operator, a server-side opt-in, this per-job approval and a confirmation dialog.</p>
+  <p class="q-docs muted">Setup: see <a href="QUANTUM_LAB.md">Quantum Lab instructions</a> and the official <a href="https://docs.quantinuum.com/nexus/" target="_blank" rel="noopener">Quantinuum Nexus documentation</a>.</p>
+</div>
+</section>
 <section id="status">
 <h2>Honest Status</h2>
 <div class="status" id="status-list">
@@ -296,5 +364,7 @@
 })();
 
 </script>
+<script src="quantum-simulator.js"></script>
+<script src="quantum-lab.js"></script>
 </body>
 </html>
