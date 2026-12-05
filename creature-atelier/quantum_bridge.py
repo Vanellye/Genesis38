@@ -95,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _cors(self) -> None:
         origin = self.headers.get("Origin", "")
-        if origin in ALLOWED_ORIGINS or origin.startswith("https://genesis38-static-"):
+        if origin in ALLOWED_ORIGINS or origin.startswith(("https://genesis38-static-", "https://genesis38-creature-atelier-")):
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
