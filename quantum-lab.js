@@ -13,7 +13,7 @@
   function add(name){
     const q=Number(target.value),c=Number(controls.value);
     if(["CX","CZ","SWAP"].includes(name)){if(c===q){status("Control and target must differ.",true);return;}circuit.push({name,control:c,target:q});}
-    else if(["RX","RY","RZ"].includes(name))circuit.push({name,qubit:q,theta:Number($("q-angle").value)*Math.PI/180);
+    else if(["RX","RY","RZ"].includes(name))circuit.push({name,qubit:q,theta:Number($("q-angle").value)*Math.PI/180});
     else circuit.push({name,qubit:q});
     render();status(name+" gate added.");
   }
