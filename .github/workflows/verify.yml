@@ -21,6 +21,7 @@ jobs:
         run: |
           node --check quantum-simulator.js
           node --check quantum-lab.js
+          node --check creature-atelier/quantum-orchestrator.js
           node --check creature-atelier/app.js
           node --check creature-atelier/care-atelier.js
           node --check creature-atelier/ethicus.js
