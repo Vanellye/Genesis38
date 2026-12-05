@@ -55,3 +55,17 @@ The device name above is only an example; use a device actually available to the
 - Nexus hardware: separately configured, explicit per-job approval only; no hardware job is submitted by this setup note.
 
 A failed optional Nexus dependency install on Termux does not block browser simulation, the hosted companion page, or the independent Android APK release.
+
+## One-command Termux Quantum Lab launcher
+
+After cloning the repository and entering `Genesis38/creature-atelier`, run:
+
+    bash termux-quantum.sh
+
+The launcher checks Node.js and Python, runs a seeded two-qubit Bell-state probability test, verifies shot totals and OpenQASM 2.0 export, then starts the static site on `127.0.0.1:8080`. Open `http://127.0.0.1:8080/` in Chrome on the same phone. Keep Termux open while using the page; press Ctrl+C in Termux to stop the server.
+
+Optional port override:
+
+    PORT=8081 bash termux-quantum.sh
+
+This launcher validates and serves the local browser simulator. It does not install Nexus, connect to a provider, or submit quantum hardware jobs.
