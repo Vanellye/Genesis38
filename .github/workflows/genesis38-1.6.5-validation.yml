@@ -45,3 +45,12 @@ jobs:
           grep -q 'server-hub.css' creature-atelier/index.html
           grep -q 'server-hub.js' creature-atelier/service-worker.js
           grep -q 'server-hub.css' creature-atelier/service-worker.js
+      - name: Package Creature Atelier PWA
+        run: |
+          cd creature-atelier
+          zip -r ../genesis38-creature-atelier-1.6.5-pwa.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genesis38-creature-atelier-1.6.5-pwa
+          path: genesis38-creature-atelier-1.6.5-pwa.zip
+          if-no-files-found: error
