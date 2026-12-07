@@ -31,7 +31,7 @@ The legacy entry point termux-quantum.sh now runs the preflight and delegates to
 - Local Quantum: /api/mesh/quantum/health and /api/mesh/quantum/v1/quantum/run → http://127.0.0.1:8788
 - Nexus: /api/mesh/nexus/health and /api/mesh/nexus/api/quantum/run → http://127.0.0.1:8765
 - CANIS: /api/mesh/canis/* → configured local CANIS service
-- DIG.tool: /api/mesh/dig/* → authenticated allowlisted diagnostics service at http://127.0.0.1:8767
+- DIG.tool: /api/mesh/dig/health, /api/mesh/dig/v1/tools, and /api/mesh/dig/v1/run → authenticated allowlisted diagnostics service at http://127.0.0.1:8767
 
 ## CANIS and DIG configuration
 
