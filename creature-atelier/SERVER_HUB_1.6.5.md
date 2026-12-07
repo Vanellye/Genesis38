@@ -12,7 +12,7 @@
 
 Install the Termux build tools once:
 
-    pkg install cmake clang python curl
+    pkg install cmake clang python nodejs curl golang
 
 Start from the creature-atelier directory:
 
