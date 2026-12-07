@@ -31,7 +31,7 @@ The legacy entry point termux-quantum.sh now runs the preflight and delegates to
 - Local Quantum: /api/mesh/quantum/health and /api/mesh/quantum/v1/quantum/run → http://127.0.0.1:8788
 - Nexus: /api/mesh/nexus/health and /api/mesh/nexus/api/quantum/run → http://127.0.0.1:8765
 - CANIS: /api/mesh/canis/* → configured local CANIS service
-- DIG.tool: /api/mesh/dig/* → configured local DIG service
+- DIG.tool: /api/mesh/dig/* → authenticated allowlisted diagnostics service at http://127.0.0.1:8767
 
 ## CANIS and DIG configuration
 
@@ -41,7 +41,7 @@ The gateway routes CANIS and DIG separately. Their base URLs must be HTTP loopba
     chmod 600 gateway.env
     nano gateway.env
 
-Set GENESIS38_CANIS_URL and GENESIS38_DIG_URL only after their corresponding local service processes are installed and listening. The expected health route is /health. Optional GENESIS38_CANIS_TOKEN and GENESIS38_DIG_TOKEN values are read by the gateway process and injected as Bearer headers only for their matching service. Tokens are never included in the browser bundle or logs. Do not paste tokens into chat or commit gateway.env.
+The CMake launcher starts the native CANIS service from ~/olpirt-stride-next/gateway-go when that checkout is present, and starts the local DIG.tool diagnostics API from dig_service.py. CANIS listens on 127.0.0.1:8766; DIG listens on 127.0.0.1:8767. Their random bearer tokens are stored in ~/.config/genesis38/providers.env with mode 600 and injected by the gateway process only for the matching service. Tokens are never included in the browser bundle or logs. Do not paste tokens into chat or commit gateway.env.
 
 The CMake target builds the Atelier gateway supervisor. When the companion checkout exists at ~/olpirt-stride-next/gateway-go, the launcher starts its native CANIS service on 127.0.0.1:8766 if it is not already healthy. That service creates a private random bearer token in ~/.config/genesis38/providers.env (mode 600), and the Atelier proxy reads the matching client token from the same file. The native CANIS service is separate from the user's existing private CANIS Sett Gateway MCP endpoint; it does not replace or modify that MCP connection.\n\nDIG remains an optional routed endpoint. The currently available gateway-go/dig.sh is a verification runner, not a long-running DIG HTTP/MCP daemon, and no exact DIG server protocol or endpoint is configured. Leave GENESIS38_DIG_URL blank until a real DIG service is installed; the UI will correctly report it as not configured rather than pretending it is online.
 
@@ -70,5 +70,5 @@ This boot script starts only the Quantum service. Keep the existing AI superviso
 4. Confirm /health returns status ok and the app loads on port 8080.
 5. Confirm one llama-server process remains on port 11434.
 6. Confirm Quantum /health is online on port 8788.
-7. Configure CANIS/DIG local service URLs and credentials privately, then verify each /health endpoint.
+7. Verify CANIS and DIG.tool /health endpoints; use authenticated /v1/tools and /v1/run for the allowlisted DIG diagnostics.
 8. Test local companion chat and the Quantum simulation independently.
