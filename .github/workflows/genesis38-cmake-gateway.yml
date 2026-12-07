@@ -1,0 +1,39 @@
+name: Genesis38 CMake Gateway
+
+on:
+  push:
+    branches:
+      - feature/genesis38-cmake-canis-dig-gateway
+    paths:
+      - "creature-atelier/**"
+      - ".github/workflows/genesis38-cmake-gateway.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configure and compile CMake gateway
+        run: |
+          cmake -S creature-atelier -B /tmp/g38-build -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/g38-build --parallel 2
+      - name: Validate Python services and gateway policy
+        run: |
+          cd creature-atelier
+          python -B -m unittest -v test_quantum_service.py test_gateway_config.py
+          python -c "import ast,pathlib; [ast.parse(pathlib.Path(p).read_text(), filename=p) for p in ('local_gateway.py','quantum_service.py','test_gateway_config.py')]"
+      - name: Validate shell and browser scripts
+        run: |
+          bash -n creature-atelier/termux-quantum.sh
+          bash -n creature-atelier/termux-cmake-gateway.sh
+          bash -n creature-atelier/termux-1.6.5-preflight.sh
+          node --check creature-atelier/server-hub.js
+          node --check creature-atelier/app.js
+          node --check creature-atelier/quantum-simulator.js
