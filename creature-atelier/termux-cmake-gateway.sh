@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-for bin in cmake clang++ python curl; do
+for bin in cmake clang++ python node curl; do
   command -v "$bin" >/dev/null 2>&1 || {
     echo "Missing $bin. Install with: pkg install cmake clang python curl"
     exit 1
