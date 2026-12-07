@@ -79,9 +79,11 @@ int main(int argc, char **argv) {
         std::cout << "Quantum service already healthy; no duplicate started.\n";
     }
 
-    if (probe("http://127.0.0.1:8080/health")) {
-        std::cout << "Atelier gateway already healthy on 127.0.0.1:8080; no duplicate started.\n";
-        // The existing gateway is independent; leave any newly-started Quantum service alive.
+    // 1.6.5 gateways do not expose /health; the root probe catches them too.
+    if (probe("http://127.0.0.1:8080/health") || probe("http://127.0.0.1:8080/")) {
+        std::cout << "An Atelier HTTP server already responds on 127.0.0.1:8080.\n";
+        std::cout << "No duplicate gateway started. Stop the old Termux session and rerun to load this build.\n";
+        // A newly-started Quantum service is intentionally left running.
         quantum_child = -1;
         return 0;
     }
