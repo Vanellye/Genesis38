@@ -27,17 +27,33 @@
       }).join("");
       return '<div class="q-wire"><b>q'+q+'</b>'+(gates||'<span class="q-empty">—</span>')+'</div>';
     }).join("");
-    $("q-gate-count").textContent=circuit.length+" gates";$("q-run").disabled=!circuit.length;
+    $("q-gate-count").textContent=circuit.length+" gates";$("q-run").disabled=!circuit.length;$("q-run-service").disabled=!circuit.length;
+  }
+  function displayResult(r,label){
+    const entries=Object.entries(r.counts||{}).sort((a,b)=>b[1]-a[1]),shots=r.shots||Number($("q-shots").value);
+    $("q-results").textContent="Evidence: "+(r.evidence_class||"simulated")+" · "+label+"\nQubits: "+r.qubits+" · Shots: "+shots+"\n\nMeasurement counts\n"+entries.map(([bits,n])=>bits+"  "+n+"  ("+(100*n/shots).toFixed(1)+"%)").join("\n")+"\n\nStatevector amplitudes (first 8)\n"+(r.statevector||[]).slice(0,8).map((a,i)=>"|"+i.toString(2).padStart(qubits,"0").split("").reverse().join("")+">  "+Number(a.re).toFixed(4)+(a.im<0?" - ":" + ")+Math.abs(Number(a.im)).toFixed(4)+"i").join("\n");
+    const max=Math.max(1,...entries.map(x=>x[1]));
+    $("q-bars").innerHTML=entries.slice(0,12).map(([bits,n])=>'<div class="q-bar"><code>'+bits+'</code><span style="width:'+Math.max(1,100*n/max)+'%"></span><small>'+n+'</small></div>').join("");
   }
   function run(){
     try{
       const r=GenesisQuantum.run(qubits,circuit,Number($("q-shots").value),Number($("q-seed").value)||1);
-      const entries=Object.entries(r.counts).sort((a,b)=>b[1]-a[1]);
-      $("q-results").textContent="Evidence: SIMULATED · "+r.engine+"\nQubits: "+r.qubits+" · Shots: "+r.shots+"\n\nMeasurement counts\n"+entries.map(([bits,n])=>bits+"  "+n+"  ("+(100*n/r.shots).toFixed(1)+"%)").join("\n")+"\n\nStatevector amplitudes (first 8)\n"+r.statevector.slice(0,8).map((a,i)=>"|"+i.toString(2).padStart(qubits,"0").split("").reverse().join("")+">  "+a.re.toFixed(4)+(a.im<0?" - ":" + ")+Math.abs(a.im).toFixed(4)+"i").join("\n");
-      const max=Math.max(1,...entries.map(x=>x[1]));
-      $("q-bars").innerHTML=entries.slice(0,12).map(([bits,n])=>'<div class="q-bar"><code>'+bits+'</code><span style="width:'+Math.max(1,100*n/max)+'%"></span><small>'+n+'</small></div>').join("");
+      displayResult(r,r.engine);
       status("Local statevector simulation complete. No cloud service or quantum hardware was used.");
     }catch(e){status(e.message,true);}
+  }
+  async function runService(){
+    const button=$("q-run-service");button.disabled=true;status("Submitting circuit to the local Quantum service…");
+    try{
+      const local=location.hostname==="127.0.0.1"||location.hostname==="localhost";
+      const url=local&&location.port==="8080"?"/api/mesh/quantum/v1/quantum/run":"http://127.0.0.1:8788/v1/quantum/run";
+      const payload={qubits,gates:circuit,shots:Number($("q-shots").value),seed:Number($("q-seed").value)||1};
+      const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const data=await response.json();if(!response.ok)throw Error(data.error||("Quantum service HTTP "+response.status));
+      displayResult(data,data.engine);
+      status("Quantum service completed. Evidence class: "+data.evidence_class+". This is classical simulation, not hardware.");
+    }catch(e){status("Quantum service unavailable: "+e.message,true);}
+    finally{button.disabled=!circuit.length;}
   }
   function exportQasm(){
     const a=document.createElement("a"),blob=new Blob([GenesisQuantum.toQasm(qubits,circuit)],{type:"text/plain"});
@@ -66,7 +82,7 @@
   $("q-qubits").addEventListener("change",()=>{qubits=Number($("q-qubits").value);circuit=[];refresh();$("q-results").textContent="Run a circuit to see results.";});
   $("q-clear").addEventListener("click",()=>{circuit=[];render();status("Circuit cleared.");});
   $("q-undo").addEventListener("click",()=>{circuit.pop();render();status("Last gate removed.");});
-  $("q-run").addEventListener("click",run);$("q-export").addEventListener("click",exportQasm);
+  $("q-run").addEventListener("click",run);$("q-run-service").addEventListener("click",runService);$("q-export").addEventListener("click",exportQasm);
   $("q-bridge-test").addEventListener("click",bridgeHealth);$("q-nexus-run").addEventListener("click",runNexus);
   refresh();
 })();
