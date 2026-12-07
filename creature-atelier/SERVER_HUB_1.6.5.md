@@ -11,7 +11,7 @@ Use local_gateway.py as the single Termux HTTP entry point for the Atelier. It s
 - CANIS and DIG: optional server-side base URLs through GENESIS38_CANIS_URL and GENESIS38_DIG_URL; never put credentials in app assets.
 - Cloud fallback: optional trusted HTTPS OpenAI-compatible proxy configured in the app. Leave blank for local-only operation; provider keys must remain server-side.
 
-The gateway binds only to 127.0.0.1. Its local AI, Quantum and Nexus upstream targets must be HTTP loopback URLs. It has bounded request/response sizes and inference timeouts.
+Python source checks parse files in memory so the Termux build does not leave bytecode artifacts in the packaged app.\n\nThe gateway binds only to 127.0.0.1. Its local AI, Quantum and Nexus upstream targets must be HTTP loopback URLs. It has bounded request/response sizes and inference timeouts.
 
 ## Start
 
