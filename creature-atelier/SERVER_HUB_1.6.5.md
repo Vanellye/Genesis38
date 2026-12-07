@@ -35,7 +35,7 @@ The legacy entry point termux-quantum.sh now runs the preflight and delegates to
 
 ## CANIS and DIG configuration
 
-The gateway routes CANIS and DIG separately. Their base URLs must be HTTP loopback addresses; remote services must first be exposed through a local authenticated reverse proxy. Copy the template and protect it:
+The gateway routes CANIS and DIG separately. Their base URLs must be HTTP loopback addresses; remote services must first be exposed through a local authenticated reverse proxy. CANIS defaults to the native local service on port 8766. Copy the template and protect it:
 
     cp gateway.env.example gateway.env
     chmod 600 gateway.env
@@ -43,7 +43,7 @@ The gateway routes CANIS and DIG separately. Their base URLs must be HTTP loopba
 
 Set GENESIS38_CANIS_URL and GENESIS38_DIG_URL only after their corresponding local service processes are installed and listening. The expected health route is /health. Optional GENESIS38_CANIS_TOKEN and GENESIS38_DIG_TOKEN values are read by the gateway process and injected as Bearer headers only for their matching service. Tokens are never included in the browser bundle or logs. Do not paste tokens into chat or commit gateway.env.
 
-The CMake target builds the gateway supervisor, not the CANIS or DIG service implementations. It does not fabricate a CANIS/DIG daemon or claim those services are online. CANIS/DIG must be supplied by their own runtime; this branch configures their secure local routing and health checks.
+The CMake target builds the Atelier gateway supervisor. When the companion checkout exists at ~/olpirt-stride-next/gateway-go, the launcher starts its native CANIS service on 127.0.0.1:8766 if it is not already healthy. That service creates a private random bearer token in ~/.config/genesis38/providers.env (mode 600), and the Atelier proxy reads the matching client token from the same file. The native CANIS service is separate from the user's existing private CANIS Sett Gateway MCP endpoint; it does not replace or modify that MCP connection.\n\nDIG remains an optional routed endpoint. The currently available gateway-go/dig.sh is a verification runner, not a long-running DIG HTTP/MCP daemon, and no exact DIG server protocol or endpoint is configured. Leave GENESIS38_DIG_URL blank until a real DIG service is installed; the UI will correctly report it as not configured rather than pretending it is online.
 
 ## Optional Quantum boot persistence
 
