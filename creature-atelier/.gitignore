@@ -1,0 +1,5 @@
+gateway.env
+.cmake-build/
+genesis38-quantum.log
+__pycache__/
+*.pyc
