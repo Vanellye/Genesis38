@@ -62,7 +62,7 @@ jobs:
       - name: Package Creature Atelier PWA
         run: |
           cd creature-atelier
-          zip -r ../genesis38-creature-atelier-1.6.5-pwa.zip .
+          zip -r ../genesis38-creature-atelier-1.6.5-pwa.zip . -x '__pycache__/*' '*.pyc'
       - uses: actions/upload-artifact@v4
         with:
           name: genesis38-creature-atelier-1.6.5-pwa
