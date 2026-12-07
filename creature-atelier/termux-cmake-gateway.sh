@@ -45,6 +45,18 @@ if [ -f gateway.env ]; then
   . ./gateway.env
   set +a
 fi
+# Keep the local provider routes and private tokens available even when an
+# older gateway.env contains blank placeholders.
+if [ -z "$(printenv GENESIS38_CANIS_URL || true)" ]; then export GENESIS38_CANIS_URL=http://127.0.0.1:8766; fi
+if [ -z "$(printenv GENESIS38_DIG_URL || true)" ]; then export GENESIS38_DIG_URL=http://127.0.0.1:8767; fi
+if [ -z "$(printenv GENESIS38_CANIS_TOKEN || true)" ] && [ -f "$PROVIDERS" ]; then
+  VALUE="$(sed -n 's/^GENESIS38_CANIS_TOKEN=//p' "$PROVIDERS" | tail -n 1)"
+  [ -z "$VALUE" ] || export GENESIS38_CANIS_TOKEN="$VALUE"
+fi
+if [ -z "$(printenv GENESIS38_DIG_TOKEN || true)" ] && [ -f "$PROVIDERS" ]; then
+  VALUE="$(sed -n 's/^GENESIS38_DIG_TOKEN=//p' "$PROVIDERS" | tail -n 1)"
+  [ -z "$VALUE" ] || export GENESIS38_DIG_TOKEN="$VALUE"
+fi
 cmake -S . -B .cmake-build -DCMAKE_BUILD_TYPE=Release
 cmake --build .cmake-build --parallel 2
 exec ./.cmake-build/genesis38-gateway-launcher "$PWD"
