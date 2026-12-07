@@ -21,7 +21,14 @@ jobs:
       - name: Check Termux shell syntax
         run: |
           bash -n creature-atelier/termux-boot-readiness.sh
+          bash -n creature-atelier/termux-boot-quantum.sh
+          bash -n creature-atelier/termux-quantum.sh
           bash -n creature-atelier/termux-1.6.5-preflight.sh
+      - name: Check Python gateway and Quantum service
+        run: |
+          python -m py_compile creature-atelier/local_gateway.py creature-atelier/quantum_service.py creature-atelier/test_quantum_service.py
+          cd creature-atelier
+          python -m unittest -v test_quantum_service.py
       - name: Check JavaScript syntax
         run: |
           node --check creature-atelier/app.js
@@ -32,7 +39,7 @@ jobs:
       - name: Verify 38-companion registry
         run: |
           node -e "const r=require('./creature-atelier/genesis-registry.json'); if(r.version!==1||r.pets.length!==38||new Set(r.pets.map(p=>p.id)).size!==38||new Set(r.pets.map(p=>p.seed)).size!==38) process.exit(1); console.log('38 unique companion identities verified')"
-      - name: Quantum simulator regression
+      - name: Browser quantum simulator regression
         run: |
           cd creature-atelier
           node - <<'NODE'
@@ -41,7 +48,7 @@ jobs:
           const p=r.probabilities,near=(a,b)=>Math.abs(a-b)<1e-8;
           if(!near(p[0],.5)||!near(p[1],0)||!near(p[2],0)||!near(p[3],.5)) throw Error('Bell-state regression');
           if(Object.values(r.counts).reduce((a,b)=>a+b,0)!==4096) throw Error('Shot-count regression');
-          console.log('Bell-state and shot-count tests passed');
+          console.log('Browser Bell-state and shot-count tests passed');
           NODE
       - name: Verify server hub assets are linked
         run: |
@@ -49,6 +56,9 @@ jobs:
           grep -q 'server-hub.css' creature-atelier/index.html
           grep -q 'server-hub.js' creature-atelier/service-worker.js
           grep -q 'server-hub.css' creature-atelier/service-worker.js
+          grep -q 'local_gateway.py' creature-atelier/termux-quantum.sh
+          grep -q 'quantum_service.py' creature-atelier/termux-quantum.sh
+          grep -q 'q-run-service' creature-atelier/index.html
       - name: Package Creature Atelier PWA
         run: |
           cd creature-atelier
