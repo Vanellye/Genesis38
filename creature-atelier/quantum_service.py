@@ -37,8 +37,10 @@ def validate(qubits, gates, shots):
             q = gate.get("qubit")
             if not isinstance(q, int) or isinstance(q, bool) or not 0 <= q < qubits:
                 raise ValueError("single-qubit gate index is invalid")
-            if name in ("RX", "RY", "RZ") and not isinstance(gate.get("theta"), (int, float)):
-                raise ValueError("rotation gate requires numeric theta in radians")
+            if name in ("RX", "RY", "RZ"):
+                theta = gate.get("theta")
+                if not isinstance(theta, (int, float)) or isinstance(theta, bool) or not math.isfinite(theta):
+                    raise ValueError("rotation gate requires a finite numeric theta in radians")
         else:
             raise ValueError("unsupported gate: " + name)
 
