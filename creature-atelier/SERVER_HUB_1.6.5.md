@@ -1,63 +1,74 @@
-# Genesis38 Creature Atelier 1.6.5 — unified server hub
+# Genesis38 Creature Atelier 1.6.6 — CMake gateway and service mesh
 
-## Same-origin local gateway
+## Service ownership
 
-Use local_gateway.py as the single Termux HTTP entry point for the Atelier. It serves the static app and proxies local service traffic through same-origin paths, avoiding browser CORS failures between the app and Termux services.
+- llama-server on 127.0.0.1:11434 remains exclusively owned by the existing Termux:Boot supervisor.
+- The CMake launcher never starts, restarts, kills, or duplicates llama-server. It only checks the model service through health/model endpoints.
+- The Quantum service on 127.0.0.1:8788 is started only when its /health endpoint is unavailable.
+- The Atelier gateway binds to 127.0.0.1:8080 and exposes /health for duplicate-launch detection.
+- Quantinuum Nexus is optional on 127.0.0.1:8765.
+
+## CMake launcher
+
+Install the Termux build tools once:
+
+    pkg install cmake clang python curl
+
+Start from the creature-atelier directory:
+
+    bash termux-1.6.5-preflight.sh
+    bash termux-cmake-gateway.sh
+
+The launcher compiles gateway_launcher.cpp into .cmake-build/genesis38-gateway-launcher. It reuses healthy Quantum and Atelier services rather than starting duplicates. Ctrl+C stops the gateway and any Quantum child started by that launcher. It never manages the AI process.
+
+The legacy entry point termux-quantum.sh now runs the preflight and delegates to the CMake launcher.
+
+## Same-origin routes
 
 - Atelier: http://127.0.0.1:8080/
+- Gateway health: http://127.0.0.1:8080/health
 - Local inference: /api/mesh/local/health, /api/mesh/local/v1/models, /api/mesh/local/v1/chat/completions → http://127.0.0.1:11434
-- Local Quantum service: /api/mesh/quantum/health and /api/mesh/quantum/v1/quantum/run → http://127.0.0.1:8788
-- Quantinuum Nexus bridge: /api/mesh/nexus/health and /api/mesh/nexus/api/quantum/run → http://127.0.0.1:8765
-- CANIS and DIG: optional server-side base URLs through GENESIS38_CANIS_URL and GENESIS38_DIG_URL; never put credentials in app assets.
-- Cloud fallback: optional trusted HTTPS OpenAI-compatible proxy configured in the app. Leave blank for local-only operation; provider keys must remain server-side.
+- Local Quantum: /api/mesh/quantum/health and /api/mesh/quantum/v1/quantum/run → http://127.0.0.1:8788
+- Nexus: /api/mesh/nexus/health and /api/mesh/nexus/api/quantum/run → http://127.0.0.1:8765
+- CANIS: /api/mesh/canis/* → configured local CANIS service
+- DIG.tool: /api/mesh/dig/* → configured local DIG service
 
-Python source checks parse files in memory so the Termux build does not leave bytecode artifacts in the packaged app.\n\nThe gateway binds only to 127.0.0.1. Its local AI, Quantum and Nexus upstream targets must be HTTP loopback URLs. It has bounded request/response sizes and inference timeouts.
+## CANIS and DIG configuration
 
-## Start
+The gateway routes CANIS and DIG separately. Their base URLs must be HTTP loopback addresses; remote services must first be exposed through a local authenticated reverse proxy. Copy the template and protect it:
 
-From the checked-out Genesis38/creature-atelier directory:
+    cp gateway.env.example gateway.env
+    chmod 600 gateway.env
+    nano gateway.env
 
-    bash termux-quantum.sh
+Set GENESIS38_CANIS_URL and GENESIS38_DIG_URL only after their corresponding local service processes are installed and listening. The expected health route is /health. Optional GENESIS38_CANIS_TOKEN and GENESIS38_DIG_TOKEN values are read by the gateway process and injected as Bearer headers only for their matching service. Tokens are never included in the browser bundle or logs. Do not paste tokens into chat or commit gateway.env.
 
-The launcher starts the local Quantum service on port 8788 if it is not already healthy, then serves the Atelier on port 8080. The existing Termux:Boot supervisor remains the only process owner for llama-server on port 11434. Do not start another llama-server from the Atelier gateway.
+The CMake target builds the gateway supervisor, not the CANIS or DIG service implementations. It does not fabricate a CANIS/DIG daemon or claim those services are online. CANIS/DIG must be supplied by their own runtime; this branch configures their secure local routing and health checks.
 
-Open http://127.0.0.1:8080/ in Chrome on the same phone.
-
-## Optional Quantum service boot persistence
-
-To start the independent classical Quantum API after Android reboot, copy the included boot script:
+## Optional Quantum boot persistence
 
     mkdir -p ~/.termux/boot
     cp termux-boot-quantum.sh ~/.termux/boot/30-genesis38-quantum.sh
     chmod 700 ~/.termux/boot/30-genesis38-quantum.sh
 
-The boot script searches the Termux home directory for quantum_service.py if the repository is not at the default path. It starts only the Quantum service and never starts or touches llama-server.
+This boot script starts only the Quantum service. Keep the existing AI supervisor as the sole llama-server owner.
 
-## Boot recovery
+## Security and status
 
-The existing AI readiness gate waits up to 180 seconds for health status ok and a non-empty model registry. HTTP 503 while loading is transient. It is observe-only: it never starts, kills, or duplicates llama-server. Keep the existing ~/.termux/boot/start-genesis-ai.sh supervisor as the single process owner. Do not enable another boot entry that independently launches llama-server. Do not execute the GGUF model file.
-
-## Routing and status semantics
-
-- Cloud is attempted first only when a trusted proxy endpoint is configured; local Qwen inference is the fallback.
-- Without cloud configuration, the app uses local inference directly.
-- Local health and model discovery are checked through the same-origin gateway, not browser cross-origin fetches to port 11434.
-- HTTP 503 is displayed as loading, not permanently offline, while the readiness window is active.
-- Quantum service, Nexus, CANIS and DIG are monitored independently. An optional provider being offline does not disable local inference or the local simulator.
-- The Quantum service is a classical statevector simulation API; it is not quantum hardware or a provider emulator.
-- Nexus results are only reported after an actual bridge call returns them. Hardware execution requires bridge-side opt-in and explicit per-job approval; hardware remains disabled by default.
+- All upstream service URLs are validated as HTTP loopback URLs.
+- Browser requests cannot select arbitrary upstream hosts.
+- CANIS/DIG bearer credentials are injected server-side from the Termux environment.
+- Cloud credentials remain outside this gateway; cloud use requires a separately trusted HTTPS proxy.
+- Quantum is a classical statevector simulator, not quantum hardware.
+- Nexus hardware execution requires bridge-side opt-in and explicit per-job approval.
 
 ## Verification
 
-1. Keep the existing Termux:Boot model supervisor enabled.
-2. Run bash termux-1.6.5-preflight.sh from this directory after the model is ready.
-3. Start the Atelier with bash termux-quantum.sh.
-4. Open http://127.0.0.1:8080/ and select Refresh all.
-5. Confirm local inference and Quantum service become online; check their independent health routes.
-6. Send a companion message and verify a local model response.
-7. Run the same circuit with both Run local simulation and Run via Quantum service; compare probabilities and shot totals.
-8. Test the Nexus bridge separately; a healthy bridge does not imply a configured Nexus device or completed job.
-
-## Termux:Boot
-
-The AI readiness gate remains an observer alongside the existing model supervisor. The optional Quantum boot script is independent and never launches llama-server. Keep Termux battery use Unrestricted and install Termux:Boot from the same trusted source as Termux.
+1. Keep the existing Termux:Boot AI supervisor enabled.
+2. Run termux-1.6.5-preflight.sh after the model reports ready.
+3. Run termux-cmake-gateway.sh.
+4. Confirm /health returns status ok and the app loads on port 8080.
+5. Confirm one llama-server process remains on port 11434.
+6. Confirm Quantum /health is online on port 8788.
+7. Configure CANIS/DIG local service URLs and credentials privately, then verify each /health endpoint.
+8. Test local companion chat and the Quantum simulation independently.
