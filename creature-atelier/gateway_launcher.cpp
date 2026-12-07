@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
+#include <stdio.h>
 #include <string>
 #include <sys/types.h>
 #include <sys/wait.h>
