@@ -24,7 +24,7 @@ chmod 700 ~/.termux/boot/20-genesis38-readiness.sh
 Disable older boot entries that independently start a second llama-server, but keep the existing supervisor. Set Termux battery use to Unrestricted and use Termux:Boot from the same trusted source as Termux.
 
 ## Routing
-Local inference is primary. If a trusted cloud proxy URL is explicitly configured, the app attempts it only after local failure. The cloud route is not configured by default. Quantum service and Nexus bridge health are shown independently; either being offline does not disable local inference or the local simulator. Nexus hardware execution retains server-side opt-in and per-job user approval.
+When a trusted cloud proxy URL is configured, cloud AI is attempted first and the on-device Qwen model is the fallback. With the cloud URL blank, the app uses local inference directly. Quantum service, Nexus bridge, CANIS Sett Gateway and DIG MCP gateway health are shown independently; an optional service being offline does not disable local inference or the local simulator. Nexus hardware execution retains server-side opt-in and per-job user approval.
 
 ## Verification
 1. Reboot and wait for `GENESIS38 READY` in `~/.config/genesis38/boot.log`.
