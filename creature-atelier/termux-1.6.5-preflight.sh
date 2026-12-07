@@ -1,18 +1,19 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-BASE="${GENESIS38_BASE_URL:-http://127.0.0.1:11434}"
-echo "Genesis38 1.6.5 preflight"
-for f in index.html app.js server-hub.js server-hub.css service-worker.js genesis-registry.json quantum-simulator.js quantum-lab.js quantum-orchestrator.js; do
+BASE="$(printenv GENESIS38_BASE_URL || printf 'http://127.0.0.1:11434')"
+echo "Genesis38 1.6.5 unified gateway preflight"
+for f in index.html app.js server-hub.js server-hub.css local_gateway.py service-worker.js genesis-registry.json quantum-simulator.js quantum-lab.js quantum-orchestrator.js; do
   test -s "$f" || { echo "FAIL missing $f"; exit 1; }
 done
-echo "PASS app asset set"
+echo "PASS app and gateway asset set"
 node --check app.js
 node --check server-hub.js
 node --check quantum-simulator.js
 node --check quantum-lab.js
 node --check quantum-orchestrator.js
-echo "PASS JavaScript syntax"
+python -m py_compile local_gateway.py
+echo "PASS JavaScript and Python syntax"
 node <<'NODE'
 const q=require('./quantum-simulator.js');
 const r=q.run(2,[{name:'H',qubit:0},{name:'CX',control:0,target:1}],4096,42);
@@ -34,7 +35,7 @@ CHAT="$(curl -fsS --max-time 120 "$BASE/v1/chat/completions" -H 'Content-Type: a
 printf '%s' "$CHAT" | grep -q 'GENESIS38 LOCAL INFERENCE READY' || { echo "FAIL inference response: $CHAT"; exit 1; }
 echo "PASS local chat completion"
 for svc in "Quantum:http://127.0.0.1:8788/health" "Nexus:http://127.0.0.1:8765/health"; do
-  name="${svc%%:*}"; url="${svc#*:}"
+  name="$(printf '%s' "$svc" | cut -d: -f1)"; url="$(printf '%s' "$svc" | cut -d: -f2-)"
   if curl -fsS --max-time 3 "$url" >/dev/null 2>&1; then echo "PASS $name health endpoint"; else echo "INFO $name endpoint unavailable (independent optional service)"; fi
 done
 echo "GENESIS38 1.6.5 PREFLIGHT COMPLETE"
