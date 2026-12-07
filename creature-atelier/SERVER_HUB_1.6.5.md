@@ -7,7 +7,7 @@
 - Cloud fallback: unset by default. Only configure a trusted server-side OpenAI-compatible proxy; never embed provider keys in app assets, local storage, or chat.
 
 ## Boot recovery
-The new readiness gate waits up to 180 seconds for health status `ok` and a non-empty model registry. HTTP 503 while loading is a transient state. It checks for the existing llama-server process before launching the existing supervisor, preventing duplicate processes. Keep `start-genesis-ai.sh` as the single process owner. Do not execute the GGUF model file.
+The new readiness gate waits up to 180 seconds for health status `ok` and a non-empty model registry. HTTP 503 while loading is a transient state. It is an observe-only readiness gate: it never starts, kills, or duplicates llama-server. Keep the existing `~/.termux/boot/start-genesis-ai.sh` supervisor as the single process owner. Do not enable another boot entry that independently launches llama-server. Do not execute the GGUF model file.
 
 Install the gate in Termux:
 ```bash
@@ -21,7 +21,7 @@ nohup "$HOME/bin/genesis38-boot-readiness" >> "$HOME/.config/genesis38/boot.log"
 EOF
 chmod 700 ~/.termux/boot/20-genesis38-readiness.sh
 ```
-Disable older boot entries that independently start a second llama-server, but keep the existing supervisor. Set Termux battery use to Unrestricted and use Termux:Boot from the same trusted source as Termux.
+Keep the existing boot supervisor enabled. Do not enable any older duplicate boot entry (such as a second llama-server launcher). Set Termux battery use to Unrestricted and use Termux:Boot from the same trusted source as Termux.
 
 ## Routing
 When a trusted cloud proxy URL is configured, cloud AI is attempted first and the on-device Qwen model is the fallback. With the cloud URL blank, the app uses local inference directly. Quantum service, Nexus bridge, CANIS Sett Gateway and DIG MCP gateway health are shown independently; an optional service being offline does not disable local inference or the local simulator. Nexus hardware execution retains server-side opt-in and per-job user approval.
