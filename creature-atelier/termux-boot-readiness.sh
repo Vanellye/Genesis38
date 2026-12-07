@@ -9,11 +9,13 @@ INTERVAL=5
 elapsed=0
 termux-wake-lock >/dev/null 2>&1 || true
 echo "[$(date '+%F %T')] Genesis38 boot readiness gate started" >> "$LOG"
+# The existing Termux:Boot supervisor is the only process owner.
+# This gate never starts or kills llama-server; it only waits for readiness.
 if ! pgrep -f '[l]lama-server.*--port 11434' >/dev/null 2>&1; then
-  if [ -x "$HOME/bin/start-genesis-ai.sh" ]; then nohup "$HOME/bin/start-genesis-ai.sh" >> "$LOG" 2>&1 &
-  elif [ -x "$HOME/bin/start-genesis38" ]; then nohup "$HOME/bin/start-genesis38" >> "$LOG" 2>&1 &
-  else echo "No Genesis38 supervisor found; not guessing a model path." >> "$LOG"; exit 1; fi
-else echo "Existing llama-server detected; waiting instead of spawning a duplicate." >> "$LOG"; fi
+  echo "[$(date '+%F %T')] Waiting for existing Termux:Boot supervisor to launch llama-server" >> "$LOG"
+else
+  echo "[$(date '+%F %T')] llama-server process detected; waiting for health and model registry" >> "$LOG"
+fi
 while [ "$elapsed" -lt "$MAX_WAIT" ]; do
   HEALTH="$(curl -sS --max-time 4 "$URL/health" 2>/dev/null || true)"
   if printf '%s' "$HEALTH" | grep -q '"status"[[:space:]]*:[[:space:]]*"ok"'; then
