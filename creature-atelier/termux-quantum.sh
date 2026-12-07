@@ -7,7 +7,7 @@ command -v curl >/dev/null 2>&1 || { echo "curl missing. Run: pkg install curl";
 for f in local_gateway.py quantum_service.py index.html quantum-simulator.js; do
   test -s "$f" || { echo "FAIL missing $f; update the Genesis38 1.6.5 checkout."; exit 1; }
 done
-python -m py_compile local_gateway.py quantum_service.py
+python -c "import ast; [ast.parse(open(p, encoding='utf-8').read(), filename=p) for p in ('local_gateway.py','quantum_service.py')]"
 node <<'NODE'
 const q=require("./quantum-simulator.js");
 const r=q.run(2,[{name:"H",qubit:0},{name:"CX",control:0,target:1}],4096,42);
