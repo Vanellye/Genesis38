@@ -12,8 +12,8 @@ node --check server-hub.js
 node --check quantum-simulator.js
 node --check quantum-lab.js
 node --check quantum-orchestrator.js
-python -m py_compile local_gateway.py quantum_service.py test_quantum_service.py
-python -m unittest -v test_quantum_service.py
+python -c "import ast; [ast.parse(open(p, encoding='utf-8').read(), filename=p) for p in ('local_gateway.py','quantum_service.py','test_quantum_service.py')]"
+python -B -m unittest -v test_quantum_service.py
 echo "PASS JavaScript and Python syntax/tests"
 node <<'NODE'
 const q=require('./quantum-simulator.js');
