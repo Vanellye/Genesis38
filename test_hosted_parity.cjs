@@ -27,7 +27,7 @@ test('hosted page loads the three APK-parity modules and the current Quantum Lab
 test('service worker caches hosted companion modules', () => {
   const sw = read('service-worker.js');
   for (const file of ['care-atelier.js', 'ethicus.js', 'identity-marks.js']) assert.ok(sw.includes(file));
-  assert.match(sw, /creature-atelier-v4/);
+  assert.match(sw, /creature-atelier-v5/);
   assert.ok(sw.includes('quantum-orchestrator.js'));
 });
 
