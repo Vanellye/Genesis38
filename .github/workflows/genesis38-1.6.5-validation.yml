@@ -18,6 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Check Termux shell syntax
+        run: |
+          bash -n creature-atelier/termux-boot-readiness.sh
+          bash -n creature-atelier/termux-1.6.5-preflight.sh
       - name: Check JavaScript syntax
         run: |
           node --check creature-atelier/app.js
