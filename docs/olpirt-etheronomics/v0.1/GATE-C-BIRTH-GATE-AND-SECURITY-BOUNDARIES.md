@@ -1,0 +1,50 @@
+# Genesis38 Runtime Gate C — Birth Gate and Security Boundaries
+
+Status: BLOCKED — hosted CI is failing and usable job logs are unavailable.
+
+This gate controls when downstream particle work may be treated as an integrated or releasable Genesis38 capability.
+
+## Gate order
+1. C — contract verification: Node 22 syntax checks; deterministic unit and HTTP regression tests; job/event schema parity; rejection tests for invalid fields, bounds, payloads, and unknown handlers.
+2. D — durable storage: transactional database adapter, schema migrations, crash consistency, backup/restore, and recovery rehearsal.
+3. E — durable event delivery: inbox/outbox, replay protection, idempotency, dead-letter review.
+4. F onward — workflows and authorized integrations: approval checkpoints, scoped identity, gateway, observability, and client adapters.
+
+No particle renderer, catalogue, symbolic envelope, or cross-track adapter is considered a Genesis38 runtime deliverable until C passes. Existing particle files on the feature branch remain isolated prototypes and are not promoted by this document.
+
+## Current substrate facts
+- The HTTP service binds to 127.0.0.1; it is a local-only prototype.
+- It has no TLS listener. Do not expose it to a network or treat loopback binding as remote transport security.
+- It uses one operator bearer token; no master encryption key or key-fragment system is implemented in this runtime.
+- The current JSONL ledger is append-oriented and calls file sync, and a process lock prevents concurrent writers. It has no hash chain, signed checkpoint, external witness, or verified anti-rollback mechanism. It must not be described as tamper-evident yet.
+- Even a future hash chain alone cannot prevent full rollback or tail deletion if an attacker controls the only copy. Truncation/rollback detection requires an independently retained checkpoint or witness.
+
+## Required integrity design before durable-storage approval
+- Each record must carry a monotonic sequence, canonical event digest, previous-record digest, and explicit schema version.
+- Verify the full chain on open and before append; fail closed on malformed, missing, reordered, or mismatched records.
+- Periodically publish signed checkpoints to an independently administered location. Keep checkpoint credentials separate from the runtime host.
+- Use an external monotonic witness or independently retained checkpoint history to detect restoration of an older valid prefix.
+- Test edits, reordering, insertion, truncation, tail deletion, full-file rollback, interrupted writes, and restoration from backup.
+- Clearly distinguish tamper-evident from tamper-proof. No single-host ledger can guarantee resistance to an administrator with control of all copies and keys.
+
+## Key custody and recovery requirements
+There is no master key in the current runtime. Do not invent one or derive one from the bearer token.
+- For future encryption, use a reviewed platform KMS/HSM or operating-system keystore for key-encryption keys; do not create a custom cryptographic primitive.
+- Encrypt data keys with a separately managed key-encryption key. Back up key material independently from the database and test recovery with a documented ceremony.
+- If split custody is required, use a reviewed threshold-secret-sharing implementation and independent custodians. Protect each share separately; record share identifiers and recovery policy, never share values.
+- Rotate keys with versioned metadata and a tested re-encryption/restore path. Log key version and operation provenance, never secret material.
+- Threshold schemes reduce single-person or single-location compromise risk; they do not make key pieces tamper-proof.
+
+## Birth-gate evidence required
+- Passing GitHub Actions run for the exact candidate commit.
+- Complete logs and test summary retained as inspectable evidence.
+- Repeated local test run on the same commit and Node major version.
+- Review of contract schemas against runtime validators.
+- No open critical or high-severity defects in gate-C scope.
+- Explicit human review of the exact commit before downstream integration.
+
+## Current blocker
+The hosted OLPIRT Automation Core and Genesis 38 registry integrity runs have failed. The GitHub job-step response contains no steps and the log endpoint returns BlobNotFound; therefore the failure cannot yet be attributed conclusively. The interval-bound assertion mismatch and timeout/abort race were corrected on the feature branch, but the subsequent hosted run still failed. Gate C remains blocked until actionable diagnostics and a passing run are obtained.
+
+## Release rule
+A failed, unavailable, or unverifiable check is not a pass. No production deployment, remote listener, key provisioning, database migration, or particle integration is authorized by this specification.
