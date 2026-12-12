@@ -139,7 +139,7 @@ export class AutomationEngine {
     try {
       const result = await Promise.race([
         Promise.resolve().then(() => handler(structuredClone(instance.input), { signal: controller.signal, instanceId: instance.instanceId, jobId: instance.jobId })),
-        new Promise((_, reject) => { timeout = setTimeout(() => { controller.abort(); reject(Object.assign(new Error('Execution timed out'), { code: 'TIMEOUT' })); }, timeoutMs); })
+        new Promise((_, reject) => { timeout = setTimeout(() => { reject(Object.assign(new Error('Execution timed out'), { code: 'TIMEOUT' })); controller.abort(); }, timeoutMs); })
       ]);
       return this.#finish(instance, 'SUCCEEDED', result, null);
     } catch (error) {
