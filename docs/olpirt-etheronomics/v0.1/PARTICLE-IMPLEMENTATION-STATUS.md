@@ -1,5 +1,7 @@
 # Particle Systems — Implementation Status
 
+**Release state: HOLD.** The renderer, catalogue, and symbolic-envelope files are isolated prototypes only. P1–P6 remain blocked from Genesis38 runtime integration, release, or deployment until Genesis38 runtime gate C passes with inspectable hosted evidence.
+
 Branch: `feature/vortex-ethics-foundation-20261212`
 
 ## Implemented in this increment
