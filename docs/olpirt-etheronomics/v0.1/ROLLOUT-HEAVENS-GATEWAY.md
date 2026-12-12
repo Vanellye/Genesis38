@@ -46,10 +46,14 @@ post-deployment health check. Documentation alone never passes a gate.
    refused (403: the Muse GitHub App lacks repo-creation
    permission). Tucker creating it in the UI unblocks the push of
    the authority package, contents ready.
-4. **Correlation ≠ authentication.** The bridge tag is an
-   integrity/correlation check. Signing (K), identity (I), and
-   gateway transport security (G) remain required before any
-   production exposure.
+4. **Correlation ≠ authentication; signing is symmetric.**
+   Stage 3 added HMAC-SHA256 packet signing + identity (below):
+   forging now needs the endpoint secret, not a 1-bit guess. But
+   HMAC is symmetric — verifier and signer share the secret, no
+   non-repudiation, no public verifiability — because no
+   asymmetric library is installed here and Ed25519 is not
+   stdlib. Gateway transport security (G) remains required
+   before any production exposure.
 
 ## Stages toward the Gateway
 
@@ -90,6 +94,21 @@ Deliverable: endpoint identities, packet signing, key rotation and
 revocation, approval checkpoint for consequential supersessions.
 Evidence: forged-packet rejection tests; revoked-key rejection;
 approval expiry test.
+Status: **COMPLETE 2026-12-12** (Tucker "Next" same day), except
+the human-approval checkpoint (track H), which moves to Stage 4
+gateway work where consequential supersessions first cross a
+network boundary. HMAC-SHA256 symmetric authentication (no
+`cryptography`/`nacl` installed; Ed25519 upgrade path documented
+in SPEC — `sig.alg`/`key_id` are the seam). Key files 0600, never
+committed; rotation + revocation with history flagged, not
+erased; legacy-unsigned Stage 2 history preserved and counted,
+unsigned new packets rejected. Lineage export bundle +
+standalone offline verifier (fails closed without keyring).
+Evidence: **33/33 tests** (15+7+11); wrong-key / transplant /
+unsigned / revoked-key rejections; signature fuzz **440 mutated
+packets, 0 accepted**; tampered bundles fail four ways; signed
+two-process demo `DEMO-OK`. Details in CodEXgen
+`language/og/bridge/SPEC.md` Stage 3 section.
 
 ### Stage 4 — Gateway ingress
 Track G (gateway), Q (quotas/isolation), S (security review).
@@ -137,10 +156,11 @@ not a claim.
    the UI and select it for the Muse App so the authority package
    can land. (Billing lock: fixed by Tucker 2026-12-12, hosted CI
    green.)
-2. **Build Stage 3:** signed, identified endpoints — endpoint
-   identities, packet signing, key rotation/revocation, approval
-   checkpoint for consequential supersessions; forged-packet and
-   revoked-key rejection tests.
-3. **Export the auditable history:** lineage + rejection-log
-   export/import round-trip from the Stage 2 store (feeds
-   Stage 5 constellation work).
+2. **Build Stage 4:** gateway ingress — authenticated
+   ingress/egress, TLS, rate/replay controls, human-approval
+   checkpoint for consequential supersessions (track H, carried
+   from Stage 3), threat model + parser fuzzing.
+3. **Ed25519 upgrade when available:** if `cryptography` becomes
+   installable in the runtime, add `ed25519` beside
+   `hmac-sha256` for public-key signatures and publicly
+   verifiable bundles (seam already in the packet format).
