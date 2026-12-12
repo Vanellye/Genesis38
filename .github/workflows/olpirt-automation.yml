@@ -27,6 +27,16 @@ jobs:
         run: |
           node --check runtime/automation-core/src/engine.mjs
           node --check runtime/automation-core/src/server.mjs
-      - name: Regression tests
+      - name: Regression tests (retain diagnostics)
         working-directory: runtime/automation-core
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/olpirt-test-output.log"
+      - name: Upload regression diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: olpirt-automation-test-output-${{ github.run_id }}
+          path: ${{ runner.temp }}/olpirt-test-output.log
+          if-no-files-found: ignore
+          retention-days: 7
