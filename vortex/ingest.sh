@@ -23,8 +23,8 @@ LEDGER="$ROOT/ledger/events.v2.jsonl"
 if [[ -s "$LEDGER" ]]; then
   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   VERIFY="$ROOT/verify-ledger.sh"
-  [[ -x "$VERIFY" ]] || VERIFY="$SCRIPT_DIR/verify-ledger.sh"
-  [[ -x "$VERIFY" ]] || fail "ledger exists but verify-ledger.sh is unavailable; refusing new intake"
+  [[ -f "$VERIFY" && -r "$VERIFY" ]] || VERIFY="$SCRIPT_DIR/verify-ledger.sh"
+  [[ -f "$VERIFY" && -r "$VERIFY" ]] || fail "ledger exists but verify-ledger.sh is unavailable; refusing new intake"
   bash "$VERIFY"
 fi
 
