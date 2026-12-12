@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olpirt.invalid/schemas/job-definition-1.0.0.json",
+  "title": "OLPIRT Job Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "handler",
+    "trigger"
+  ],
+  "properties": {
+    "jobId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+    },
+    "handler": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{1,63}$"
+    },
+    "trigger": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "name"
+          ],
+          "properties": {
+            "type": {
+              "const": "event"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{1,63}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "everyMs"
+          ],
+          "properties": {
+            "type": {
+              "const": "interval"
+            },
+            "everyMs": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 31536000000
+            }
+          }
+        }
+      ]
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 300000
+    },
+    "enabled": {
+      "type": "boolean"
+    }
+  }
+}
