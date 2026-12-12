@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 export const CONTRACT_VERSION = "1.0.0";
 const JOB_ID = /^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$/;
 const NAME = /^[a-z][a-z0-9._-]{1,63}$/;
@@ -64,7 +66,7 @@ export function validateJobDefinition(job, { defaultTimeoutMs = 15_000, now = Da
     ? new Date(job.nextRunAt ? Date.parse(job.nextRunAt) : now + job.trigger.everyMs).toISOString()
     : null;
   return {
-    jobId: jobId ?? crypto.randomUUID(),
+    jobId: jobId ?? randomUUID(),
     handler: job.handler,
     trigger: cloneJson(job.trigger, { label: "trigger" }),
     timeoutMs,
@@ -74,7 +76,7 @@ export function validateJobDefinition(job, { defaultTimeoutMs = 15_000, now = Da
   };
 }
 
-export function validateEventEnvelope(eventName, payload = {}, eventId = crypto.randomUUID()) {
+export function validateEventEnvelope(eventName, payload = {}, eventId = randomUUID()) {
   if (typeof eventName !== "string" || !NAME.test(eventName)) throw new TypeError("Invalid event name");
   if (typeof eventId !== "string" || !EVENT_ID.test(eventId)) throw new TypeError("Invalid event ID");
   if (!plainObject(payload)) throw new TypeError("Event payload must be a plain JSON object");
