@@ -48,3 +48,10 @@ The hosted OLPIRT Automation Core and Genesis 38 registry integrity runs have fa
 
 ## Release rule
 A failed, unavailable, or unverifiable check is not a pass. No production deployment, remote listener, key provisioning, database migration, or particle integration is authorized by this specification.
+
+## Verification checkpoint — 2026-12-12
+
+- Exact runtime source and test files fetched from candidate commit c36d09e84165f410c6fa76cafeec31a1565f5f8f were recreated in an isolated local test directory and executed with Node v22.16.0: 12 tests passed, 0 failed.
+- The settings/registry integrity predicates were independently recomputed against the fetched pet-settings.json and registry.json: 19 of 19 predicates passed. The Python verify.py script itself has not yet been executed in a local Python 3.12 environment.
+- Hosted runs 48993706763 (OLPIRT Automation Core) and 48993706479 (Genesis 38 registry integrity) both concluded failure. The job API returned null step data, no artifacts were available, and log retrieval returned BlobNotFound. The cause remains unconfirmed.
+- Therefore C is locally positive but not hosted-green; release gate C remains BLOCKED.
