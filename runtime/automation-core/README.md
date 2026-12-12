@@ -19,6 +19,10 @@ npm start
 
 The HTTP server binds to `127.0.0.1` only. `/health` is public and reveals no secrets. All `/v1/*` routes require `Authorization: Bearer $OLPIRT_API_TOKEN`. The built-in `payload.echo` handler is a safe fixture, not an integration connector.
 
+## Versioned contracts
+
+Contract version `1.0.0` is enforced before job registration and event enqueue. The runtime rejects unknown job/trigger properties, unsafe identifiers, invalid timeout/interval bounds, non-object event payloads, and payloads larger than 64 KiB. JSON Schema documents live in `schemas/`; dependency-free runtime validators live in `src/contracts.mjs`. Contract fixtures are exercised by `node --test`.
+
 ## API
 
 - `GET /health`
