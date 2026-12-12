@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>OLPIRT Particle Field — Illustrative Explorer</title>
+<style>
+:root{color-scheme:dark;--bg:#071526;--panel:#10253a;--line:#31506b;--ink:#edf4fb;--muted:#b7c8d8;--gold:#e5c77b;--cyan:#83d9e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:1.25rem}h1,h2{line-height:1.2}h1{color:var(--gold)}a{color:var(--cyan)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0}
+.notice{border-left:4px solid var(--gold);padding:.7rem 1rem;background:#17283a}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}.controls label{display:flex;gap:.45rem;align-items:center}.controls button,.controls input{font:inherit}.controls button{background:#1a4963;color:white;border:1px solid #7ebdce;border-radius:8px;padding:.55rem .85rem;cursor:pointer}.controls input{max-width:7rem;padding:.4rem}.controls button:focus-visible,.controls input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#06111f;border:1px solid var(--line);border-radius:10px}
+small,.muted{color:var(--muted)}ul{padding-left:1.3rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold)}.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">Genesis 38 home</a></p>
+<h1>OLPIRT Particle Field</h1>
+<p class="notice"><strong>Illustrative simulation only.</strong> This seeded visual field is an artistic, deterministic animation. It is not a measured physical ether, a quantum-vacuum model, experimental particle trajectories, or scientific evidence.</p>
+<section class="panel" aria-labelledby="field-heading">
+<h2 id="field-heading">Seeded field</h2>
+<p id="mode-label">Mode: illustrative · Renderer: 2D canvas · No external data or sensors</p>
+<canvas id="field" width="960" height="540" role="img" aria-label="Illustrative field of moving points and connecting lines. The scene is generated from a numeric seed and is not a physical measurement."></canvas>
+<p id="scene-summary" class="muted" aria-live="polite">A reproducible arrangement of visual nodes. Change the seed to create another scene.</p>
+<div class="controls" aria-label="Particle field controls">
+<label for="seed">Seed <input id="seed" type="number" min="0" max="2147483647" value="38111"></label>
+<label for="count">Nodes <input id="count" type="number" min="12" max="240" step="12" value="96"></label>
+<button id="regenerate" type="button">Regenerate</button>
+<button id="motion" type="button" aria-pressed="false">Pause motion</button>
+<button id="stop" type="button">Stop</button>
+</div>
+<p class="muted">Keyboard: Tab to each control; Enter or Space activates buttons. Node count is limited to 240. Reduced-motion preferences start the scene paused.</p>
+</section>
+<section class="panel">
+<h2>Scientific reference catalogue</h2>
+<p>The catalogue is a high-level Standard Model index, not a numerical simulator. Entries identify particle families and interaction categories; properties not listed here are intentionally not inferred.</p>
+<div id="catalogue-status" role="status">Loading catalogue…</div>
+<div class="scroll"><table>
+<thead><tr><th>Particle</th><th>Family</th><th>Generation</th><th>Interaction categories</th></tr></thead>
+<tbody id="catalogue"></tbody>
+</table></div>
+<p class="muted">Sources: <a href="https://home.web.cern.ch/science/physics/standard-model/">CERN — The Standard Model</a>; <a href="https://www.energy.gov/science/doe-explainsthe-standard-model-particle-physics">US Department of Energy — Standard Model of Particle Physics</a>. The Standard Model describes electromagnetic, weak, and strong interactions; gravity is not included in it.</p>
+</section>
+<section class="panel">
+<h2>Scope and boundaries</h2>
+<ul><li>Visual nodes and links are metaphors, not identified elementary particles.</li><li>Every scene is reproducible from its seed and node count.</li><li>No camera, microphone, location, or device sensor is accessed.</li><li>No background network calls are made; the catalogue is loaded from this repository.</li><li>Canvas is decorative; the text summary and controls provide the accessible interface.</li></ul>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var canvas=document.getElementById("field"),ctx=canvas.getContext("2d");
+var seedInput=document.getElementById("seed"),countInput=document.getElementById("count");
+var motionButton=document.getElementById("motion"),nodes=[],seed=38111,count=96,paused=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,stopped=false,frame=0,raf=0;
+function rngFactory(value){var state=(value>>>0)||1;return function(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};}
+function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
+function makeScene(){
+seed=clamp(Number(seedInput.value)||0,0,2147483647)>>>0;
+count=clamp(Number(countInput.value)||96,12,240);
+seedInput.value=String(seed);countInput.value=String(count);
+var rand=rngFactory(seed);nodes=[];
+for(var i=0;i<count;i++){nodes.push({x:rand()*canvas.width,y:rand()*canvas.height,vx:(rand()-.5)*.32,vy:(rand()-.5)*.32,r:1.4+rand()*2.1});}
+frame=0;stopped=false;document.getElementById("scene-summary").textContent="Illustrative scene: "+count+" nodes, seed "+seed+". Deterministic initial positions and velocities; no physical interpretation.";
+draw();syncControls();
+}
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#06111f";ctx.fillRect(0,0,canvas.width,canvas.height);
+for(var i=0;i<nodes.length;i++){
+var a=nodes[i];
+for(var j=i+1;j<nodes.length;j++){var b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2<92*92){ctx.strokeStyle="rgba(131,217,230,"+(0.18*(1-Math.sqrt(d2)/92)) +")";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+ctx.fillStyle="#e5c77b";ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fill();
+}
+}
+function tick(){
+if(paused||stopped)return;
+for(var i=0;i<nodes.length;i++){var n=nodes[i];n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>canvas.width)n.vx*=-1;if(n.y<0||n.y>canvas.height)n.vy*=-1;}
+frame++;if(frame%2===0)draw();raf=requestAnimationFrame(tick);
+}
+function syncControls(){motionButton.textContent=paused?"Play motion":"Pause motion";motionButton.setAttribute("aria-pressed",String(paused));}
+function start(){if(stopped){makeScene();}paused=false;syncControls();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
+function pause(){paused=true;cancelAnimationFrame(raf);syncControls();}
+document.getElementById("regenerate").addEventListener("click",function(){pause();makeScene();if(!paused)start();});
+motionButton.addEventListener("click",function(){if(paused)start();else pause();});
+document.getElementById("stop").addEventListener("click",function(){stopped=true;pause();document.getElementById("scene-summary").textContent="Motion stopped. The current scene remains visible.";});
+makeScene();if(!paused)start();
+fetch("../data/standard-model-particles.json").then(function(r){if(!r.ok)throw new Error("catalogue unavailable");return r.json();}).then(function(data){
+var body=document.getElementById("catalogue");body.textContent="";
+data.particles.forEach(function(p){var tr=document.createElement("tr");[p.display_name,p.family,p.generation===null?"—":String(p.generation),p.interaction_tags.join(", ")].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td);});body.appendChild(tr);});
+document.getElementById("catalogue-status").textContent="Loaded "+data.particles.length+" reference entries. Catalogue version "+data.catalogue_version+".";
+}).catch(function(){document.getElementById("catalogue-status").textContent="Catalogue could not be loaded. Use the linked CERN and DOE references; no particle properties have been guessed.";});
+})();
+</script>
+</body>
+</html>
