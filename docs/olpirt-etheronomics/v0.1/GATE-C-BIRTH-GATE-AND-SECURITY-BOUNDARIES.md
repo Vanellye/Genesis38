@@ -55,3 +55,13 @@ A failed, unavailable, or unverifiable check is not a pass. No production deploy
 - The settings/registry integrity predicates were independently recomputed against the fetched pet-settings.json and registry.json: 19 of 19 predicates passed. The Python verify.py script itself has not yet been executed in a local Python 3.12 environment.
 - Hosted runs 48993706763 (OLPIRT Automation Core) and 48993706479 (Genesis 38 registry integrity) both concluded failure. The job API returned null step data, no artifacts were available, and log retrieval returned BlobNotFound. The cause remains unconfirmed.
 - Therefore C is locally positive but not hosted-green; release gate C remains BLOCKED.
+
+
+## Verification checkpoint — 2026-12-12, diagnostic retry
+
+- Run 48994582683 was retried as attempt 2. It still concluded failure; the latest job record had `steps: null`, the steps endpoint returned an empty list, no artifacts were listed, and log retrieval returned Azure `BlobNotFound`.
+- The workflow definition is confirmed `active` (workflow ID 440098075).
+- Added a runner-preflight diagnostic step, explicit `workflow_dispatch` trigger, bounded job timeout, and an always-run diagnostic artifact upload in `.github/workflows/verify.yml` at commit `0d477c1fe9e8de4f00a515d3a8fabb8e9f002dcd`.
+- The resulting push run 48994951654 also failed immediately. Its job record again had `steps: null`, no artifacts were listed, and log retrieval returned `BlobNotFound`.
+- This narrows the observable issue: the failure occurs before any workflow step is exposed by the Actions job/log APIs, including the new preflight step. It does **not** prove a runner, permissions, source-code, or GitHub service root cause.
+- The added diagnostics are ready to capture evidence if a future attempt reaches the runner. Gate C remains **BLOCKED**. Do not infer a passing validation from the earlier local 12/12 result.
