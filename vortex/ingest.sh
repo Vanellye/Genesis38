@@ -19,6 +19,15 @@ TMP=""
 cleanup() { [[ -z "$TMP" ]] || rm -f -- "$TMP"; rmdir "$LOCK" 2>/dev/null || true; }
 trap cleanup EXIT INT TERM
 
+LEDGER="$ROOT/ledger/events.v2.jsonl"
+if [[ -s "$LEDGER" ]]; then
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  VERIFY="$ROOT/verify-ledger.sh"
+  [[ -x "$VERIFY" ]] || VERIFY="$SCRIPT_DIR/verify-ledger.sh"
+  [[ -x "$VERIFY" ]] || fail "ledger exists but verify-ledger.sh is unavailable; refusing new intake"
+  bash "$VERIFY"
+fi
+
 BYTES="$(wc -c < "$SOURCE" | tr -d '[:space:]')"
 [[ "$BYTES" =~ ^[0-9]+$ ]] || fail "could not determine source size"
 (( BYTES <= MAX_BYTES )) || fail "file exceeds maximum size of ${MAX_BYTES} bytes"
@@ -33,7 +42,6 @@ COPIED_HASH="$(sha256sum -- "$TMP" | awk '{print $1}')"
 mv -- "$TMP" "$DEST"
 TMP=""
 
-LEDGER="$ROOT/ledger/events.v2.jsonl"
 PREV="GENESIS"
 if [[ -s "$LEDGER" ]]; then
   PREV="$(tail -n 1 "$LEDGER" | sed -n 's/.*"chain_hash":"\([0-9a-f]\{64\}\)".*/\1/p')"
