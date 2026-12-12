@@ -34,7 +34,7 @@ Its ethical vocabulary is inspired by creation, repair, stewardship, sanctuary, 
 | L1 | VOID / Null Foundation | Explicit null semantics, zero initialization, bounds, empty states, memory safety |
 | L2 | GENESIS | Boot manifests, reproducible initialization, device identity and build provenance |
 | L3 | ESSENCE | Integrity, provenance, signatures, content identity, source trust |
-| L4 | PONS | Consent, authorization, capability grants, human approvals |
+| L4 | AUTHORITY | Consent, authorization, capability grants, human approvals; independent of any retired bridge or provider |
 | L5 | VORTEX | Input validation, anomaly detection, quarantine, incident response, recovery |
 | L6 | ERIA | Agent orchestration, inference interfaces, tool routing, evaluation |
 | L7 | Ɣơ | Symbolic language, codecs, number-system experiments, round-trip compatibility |
@@ -148,7 +148,7 @@ Agents are peers with specialized roles. No single agent is omnipotent, and no a
 |---|---|---|
 | ORIGIN | Source discovery and provenance | Cannot authorize writes |
 | ESSENCE | Hashes, signatures, integrity | Cannot infer user intent |
-| PONS | Permission and consent evaluation | Cannot approve for the human |
+| AUTHORITY | Permission and consent evaluation | Cannot approve for the human |
 | VORTEX | Threat triage and containment proposals | Cannot destroy or permanently ban |
 | ERIA | Planning and synthesis | Cannot execute unrestricted tools |
 | Ɣơ LAB | Number systems and codec research | Cannot label conjecture as proof |
