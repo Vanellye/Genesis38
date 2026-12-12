@@ -28,10 +28,18 @@
 | T | Testing | Unit, integration, contract, chaos, browser and Android test suites | 7 engine tests; 1 HTTP integration test |
 | U | User interface | Control dashboard, workflow editor, instance inspector, learning guide | Pending |
 | V | VORTEX | Defensive event ingestion, triage, reversible isolation, explainability | Contracts documented; runtime pending |
-| W | Web knowledge environment | Cultural atlas, ethical research, science and creation labs | Pending |
+| W | Web knowledge environment | Dual-surface website, BFF, cultural atlas, ethical research, science and creation labs | **Migration/launch contract documented; implementation pending** |
 | X | eXport and interoperability | Open data export, import validation, portable workflow definitions | Pending |
 | Y | Yield and agricultural continuity | Regional knowledge, sustainable practice evidence, cooperative planning | Pending |
 | Z | Zero-trust Android adapter | Permission-visible app integration, scoped device controls, revocation | Pending; after Web gates |
+
+## Cross-repository Ɣơ / .og dependency
+
+The existing CodEXgen baseline has a checked-in Ɣơ/2 bit-glyph codec and a separate OG/0 base-5 envelope. Historical notes also describe conflicting Ɣơ/1 nibble-pair and 11-bit definitions. A dedicated authority gate is documented on `Vanellye/CodEXgen` branch `feature/yoro-og-contract-authority-20261212`. Do not implement or emit a new Ɣơ/1 `.og` profile until the original mapping, framing, and golden fixtures are recovered and cross-language parity passes. Existing profiles remain separate and unchanged.
+
+## Website migration gate
+
+`WEBSITE-MIGRATION-LAUNCH.md` defines the separate Etheronomics site, operational Control Plane, same-origin backend-for-frontend, secure session boundary, content migration, and staged launch gates. It is a migration contract, not a deployed website. The existing Genesis 38 root page remains untouched. Public launch remains blocked until identity/BFF, durable storage, event delivery, security review, backup/restore, and explicit deployment approval pass.
 
 ## Current C milestone acceptance
 
