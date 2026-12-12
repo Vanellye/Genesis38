@@ -1,7 +1,7 @@
 # Runtime verification snapshot
 
 **Version:** 0.1.0  
-**Status:** Prototype committed; local verification passed; hosted CI run pending.
+**Status:** B prototype previously passed local checks; C contract implementation committed; latest hosted CI verification pending.
 
 ## Local evidence
 
@@ -17,4 +17,4 @@ The service binds to loopback only, uses one operator bearer token, limits reque
 
 - Hosted GitHub Actions result for `.github/workflows/olpirt-automation.yml`.
 - API integration tests committed into the automated suite.
-- Schema validation, persistent database adapter, recovery/backup rehearsal, and security review.
+- Hosted CI result for the C contract changes.\n- Persistent database adapter, recovery/backup rehearsal, and security review.
