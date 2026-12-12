@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, open, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { cloneJson, validateEventEnvelope, validateJobDefinition } from './contracts.mjs';
 
 const iso = value => new Date(value).toISOString();
 
@@ -71,7 +72,10 @@ export class AutomationEngine {
 
   async emit(eventName, payload = {}, { eventId = randomUUID() } = {}) {
     this.#assertStarted();
-    if (!/^[a-z][a-z0-9._-]{1,63}$/.test(eventName)) throw new TypeError('Invalid event name');
+    const envelope = validateEventEnvelope(eventName, payload, eventId);
+    eventName = envelope.eventName;
+    payload = envelope.payload;
+    eventId = envelope.eventId;
     const matching = [...this.jobs.values()].filter(job => job.trigger.type === 'event' && job.trigger.name === eventName && job.enabled);
     const created = [];
     for (const job of matching) {
@@ -117,7 +121,7 @@ export class AutomationEngine {
   async #enqueue(job, input, idempotencyKey) {
     const prior = [...this.instances.values()].find(x => x.idempotencyKey === idempotencyKey);
     if (prior) return structuredClone(prior);
-    const instance = { instanceId: randomUUID(), jobId: job.jobId, handler: job.handler, status: 'QUEUED', createdAt: iso(this.clock()), startedAt: null, finishedAt: null, idempotencyKey, input: structuredClone(input), output: null, error: null, attempts: 0 };
+    const instance = { instanceId: randomUUID(), jobId: job.jobId, handler: job.handler, status: 'QUEUED', createdAt: iso(this.clock()), startedAt: null, finishedAt: null, idempotencyKey, input: cloneJson(input, { label: 'instance input' }), output: null, error: null, attempts: 0 };
     this.instances.set(instance.instanceId, instance);
     await this.#record({ type: 'INSTANCE_CREATED', instance, at: iso(this.clock()) });
     this.queue.push(instance.instanceId);
@@ -174,16 +178,9 @@ export class AutomationEngine {
   }
 
   #validateJob(job) {
-    if (!job || typeof job !== 'object') throw new TypeError('Job object required');
-    const jobId = job.jobId ?? randomUUID();
-    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$/.test(jobId)) throw new TypeError('jobId must be 2..64 safe characters');
-    if (!this.handlers.has(job.handler)) throw new Error(`Unregistered handler: ${job.handler}`);
-    if (!job.trigger || !['event', 'interval'].includes(job.trigger.type)) throw new TypeError('trigger must be event or interval');
-    if (job.trigger.type === 'event' && !/^[a-z][a-z0-9._-]{1,63}$/.test(job.trigger.name ?? '')) throw new TypeError('Invalid event trigger name');
-    if (job.trigger.type === 'interval' && (!Number.isSafeInteger(job.trigger.everyMs) || job.trigger.everyMs < 1000)) throw new RangeError('interval must be at least 1000ms');
-    const timeoutMs = job.timeoutMs ?? this.defaultTimeoutMs;
-    if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 300_000) throw new RangeError('timeoutMs must be 100..300000');
-    return { jobId, handler: job.handler, trigger: structuredClone(job.trigger), timeoutMs, enabled: job.enabled !== false, nextRunAt: job.trigger.type === 'interval' ? iso(job.nextRunAt ? Date.parse(job.nextRunAt) : this.clock() + job.trigger.everyMs) : null, createdAt: iso(this.clock()) };
+    const normalized = validateJobDefinition(job, { defaultTimeoutMs: this.defaultTimeoutMs, now: this.clock() });
+    if (!this.handlers.has(normalized.handler)) throw new Error(`Unregistered handler: ${normalized.handler}`);
+    return normalized;
   }
 
   #assertStarted() { if (!this.started) throw new Error('Engine is not started'); }
