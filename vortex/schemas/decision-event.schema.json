@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vortex Decision Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "timestamp", "actor", "decision", "reason", "policy_version", "evidence"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "actor": {"type": "string", "minLength": 1, "maxLength": 128},
+    "authorization_reference": {"type": ["string", "null"], "maxLength": 256},
+    "scope": {"type": ["string", "null"], "maxLength": 2048},
+    "decision": {"enum": ["QUARANTINED", "APPROVED_FOR_ANALYSIS", "REJECTED", "RELEASED"]},
+    "reason": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "policy_version": {"type": "string", "minLength": 1, "maxLength": 32},
+    "evidence": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "sha256"], "properties": {"name": {"type": "string", "maxLength": 255}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "human_approval_reference": {"type": ["string", "null"], "maxLength": 256}
+  }
+}
