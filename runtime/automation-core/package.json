@@ -1,0 +1,14 @@
+{
+  "name": "olpirt-automation-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Persistent, bounded, auditable workflow instances for OLPIRT Etheronomics",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.mjs"
+  }
+}
