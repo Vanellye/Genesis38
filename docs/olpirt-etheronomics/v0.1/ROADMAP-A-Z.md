@@ -8,7 +8,7 @@
 |---|---|---|---|
 | A | Authority and architecture | Consent, scoped capability, trust boundaries, retired-component policy | Contract documented; runtime enforcement pending |
 | B | Bounded automation engine | Persistent jobs, independent instances, scheduler, event triggers, timeout and recovery states | **Prototype implemented; 8 automated tests including HTTP integration passed locally** |
-| C | Contracts and schemas | Versioned JSON schemas, input validation, compatibility fixtures | Pending |
+| C | Contracts and schemas | Versioned JSON schemas, input validation, compatibility fixtures | **Implemented; hosted CI verification pending** |
 | D | Durable data | SQLite first, PostgreSQL adapter later; migrations, backups, compaction | JSONL prototype only |
 | E | Event delivery | Durable inbox/outbox, replay handling, dead-letter review | Basic event trigger only |
 | F | Flow orchestration | Dependencies, branching, cancellation, retry policy, human checkpoints | Pending |
@@ -32,6 +32,17 @@
 | X | eXport and interoperability | Open data export, import validation, portable workflow definitions | Pending |
 | Y | Yield and agricultural continuity | Regional knowledge, sustainable practice evidence, cooperative planning | Pending |
 | Z | Zero-trust Android adapter | Permission-visible app integration, scoped device controls, revocation | Pending; after Web gates |
+
+## Current C milestone acceptance
+
+Implemented on the feature branch:
+- versioned job-definition and event-envelope contracts (`1.0.0`);
+- strict rejection of unknown job and trigger properties;
+- bounded identifiers, intervals, timeouts, and event payload sizes;
+- plain-object JSON payload validation and safe instance-input cloning;
+- JSON Schema documents and contract regression tests.
+
+The C gate remains `IMPLEMENTED / VERIFICATION_PENDING` until the hosted test workflow passes. Schema files are published as contracts; runtime validators are authoritative in this dependency-free Node.js slice.
 
 ## Current B milestone acceptance
 
