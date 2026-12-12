@@ -78,7 +78,7 @@ test('concurrency never exceeds the configured worker bound', async t => {
 
 test('invalid intervals and unknown handlers are rejected before persistence', async t => {
   const { engine } = await fixture(t);
-  await assert.rejects(() => engine.addJob({ jobId: 'bad.interval', handler: 'echo', trigger: { type: 'interval', everyMs: 10 } }), /at least 1000/);
+  await assert.rejects(() => engine.addJob({ jobId: 'bad.interval', handler: 'echo', trigger: { type: 'interval', everyMs: 10 } }), /interval must be 1000/);
   await assert.rejects(() => engine.addJob({ jobId: 'bad.handler', handler: 'missing', trigger: { type: 'event', name: 'safe.event' } }), /Unregistered handler/);
   assert.equal(engine.snapshot().jobs.length, 0);
 });
