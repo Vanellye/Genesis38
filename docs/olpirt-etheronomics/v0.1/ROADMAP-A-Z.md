@@ -7,7 +7,7 @@
 | Track | Workstream | Required deliverable | Status |
 |---|---|---|---|
 | A | Authority and architecture | Consent, scoped capability, trust boundaries, retired-component policy | Contract documented; runtime enforcement pending |
-| B | Bounded automation engine | Persistent jobs, independent instances, scheduler, event triggers, timeout and recovery states | **Prototype implemented; 5 regression tests and local API smoke test passed** |
+| B | Bounded automation engine | Persistent jobs, independent instances, scheduler, event triggers, timeout and recovery states | **Prototype implemented; 8 automated tests including HTTP integration passed locally** |
 | C | Contracts and schemas | Versioned JSON schemas, input validation, compatibility fixtures | Pending |
 | D | Durable data | SQLite first, PostgreSQL adapter later; migrations, backups, compaction | JSONL prototype only |
 | E | Event delivery | Durable inbox/outbox, replay handling, dead-letter review | Basic event trigger only |
@@ -25,7 +25,7 @@
 | Q | Quotas and isolation | Per-user quotas, concurrency budgets, CPU/memory ceilings | Global concurrency cap only |
 | R | Recovery | Crash recovery, backup restore, replay and rollback rehearsals | Interrupted-instance handling tested |
 | S | Security | Threat model, dependency policy, fuzzing, penetration review | Local auth smoke test; independent review pending |
-| T | Testing | Unit, integration, contract, chaos, browser and Android test suites | 5 engine tests; API smoke test |
+| T | Testing | Unit, integration, contract, chaos, browser and Android test suites | 7 engine tests; 1 HTTP integration test |
 | U | User interface | Control dashboard, workflow editor, instance inspector, learning guide | Pending |
 | V | VORTEX | Defensive event ingestion, triage, reversible isolation, explainability | Contracts documented; runtime pending |
 | W | Web knowledge environment | Cultural atlas, ethical research, science and creation labs | Pending |
@@ -47,8 +47,8 @@ The B prototype currently provides:
 
 Local verification performed:
 - Node.js syntax checks passed;
-- 5/5 engine regression tests passed;
-- HTTP smoke test passed for health, unauthorized rejection, job registration, event enqueue, and instance completion.
+- 7/7 engine regression tests passed;
+- HTTP integration test passed for health, unauthorized rejection, job registration, event enqueue, and instance completion.
 
 ## Explicit non-guarantees
 
