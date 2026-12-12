@@ -36,11 +36,12 @@ post-deployment health check. Documentation alone never passes a gate.
    statevector mathematics on classical hardware. A physical pair
    source is a future stage behind the same interface, not a
    present claim.
-2. **Hosted CI is billing-locked.** GitHub Actions jobs on
-   Genesis38/CodEXgen/DAO die pre-runner: "The job was not started
-   because your account is locked due to a billing issue." Local
-   test runs are the verification substitute until Tucker clears
-   it (Settings → Billing; no payment suggested sight-unseen).
+2. **Hosted CI was billing-locked; Tucker fixed it 2026-12-12.**
+   Actions jobs had died pre-runner ("account is locked due to a
+   billing issue"); after the fix, fresh runs passed on both
+   branches (CodEXgen 4/4 workflows, Genesis38 registry 9/9
+   steps). The stale pre-fix runs stay failed history; new pushes
+   execute for real.
 3. **Golden-Egg-Authority repo does not exist yet.** Creation was
    refused (403: the Muse GitHub App lacks repo-creation
    permission). Tucker creating it in the UI unblocks the push of
@@ -61,8 +62,8 @@ Deliverable: SQEIB v0.1 — supersession packets, canonical Ɣơ/.og
 payloads, hash-chained lineage, zero-droppage rejection log,
 CHSH-verified simulated correlation.
 Evidence: 15/15 bridge tests; CodEXgen 35/35; Genesis38 19/19.
-Status: **IMPLEMENTED, locally VERIFIED.** Hosted-CI verification
-pending the billing lock.
+Status: **IMPLEMENTED, VERIFIED** — local 15/15 and hosted CI
+green after Tucker cleared the billing lock 2026-12-12.
 
 ### Stage 2 — Durable lineage
 Tracks D (durable data), L (ledger integrity), E (event delivery).
@@ -71,6 +72,17 @@ Deliverable: lineage + rejection log persisted append-only
 auditable history.
 Evidence: kill-and-restart test proving zero packet loss;
 lineage re-verification from disk; dead-letter review of rejections.
+Status: **COMPLETE 2026-12-12** (Tucker go-ahead same day).
+SQLite append-only store per endpoint (UPDATE/DELETE triggers
+abort; emission persisted pre-send; replay re-verifies the chain,
+corruption raises, never repaired; crash-between-accept-and-record
+reconciled append-only). Evidence: **22/22 tests** (15 Stage 1 +
+7 Stage 2); SIGKILL mid-sequence → restart → **12/12, zero loss**;
+fuzz **1,319 mutated packets, 0 accepted**, zero-droppage held
+(fuzz hardening added tag content-binding, pinned angle, id
+re-derivation); two-process localhost-socket demo `DEMO-OK` with
+tampered packet rejected+logged and durable rerun. Details in
+CodEXgen `language/og/bridge/SPEC.md` Stage 2 section.
 
 ### Stage 3 — Signed, identified endpoints
 Tracks I (identity), K (key management), H (human approvals).
@@ -121,14 +133,14 @@ not a claim.
 
 ## Next three concrete steps
 
-1. **Tucker:** clear or inspect the GitHub billing lock
-   (Settings → Billing) so hosted CI can verify Stages 1–2;
-   create private `Vanellye/Golden-Egg-Authority` in the UI and
-   select it for the Muse App so the authority package can land.
-2. **Build Stage 2:** persist SQEIB lineage + rejection log
-   (SQLite, append-only) with kill-and-restart zero-loss tests,
-   on the CodEXgen authority branch.
-3. **Harden Stage 1 evidence:** property/fuzz tests over packet
-   mutations (every field flipped must reject + log), and a
-   two-process demo over a real socket classical channel, so the
-   bridge is proven across a process boundary, not only in-memory.
+1. **Tucker:** create private `Vanellye/Golden-Egg-Authority` in
+   the UI and select it for the Muse App so the authority package
+   can land. (Billing lock: fixed by Tucker 2026-12-12, hosted CI
+   green.)
+2. **Build Stage 3:** signed, identified endpoints — endpoint
+   identities, packet signing, key rotation/revocation, approval
+   checkpoint for consequential supersessions; forged-packet and
+   revoked-key rejection tests.
+3. **Export the auditable history:** lineage + rejection-log
+   export/import round-trip from the Stage 2 store (feeds
+   Stage 5 constellation work).
