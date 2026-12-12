@@ -55,7 +55,7 @@ small,.muted{color:var(--muted)}ul{padding-left:1.3rem}table{width:100%;border-c
 var canvas=document.getElementById("field"),ctx=canvas.getContext("2d");
 var seedInput=document.getElementById("seed"),countInput=document.getElementById("count");
 var motionButton=document.getElementById("motion"),nodes=[],seed=38111,count=96,paused=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,stopped=false,frame=0,raf=0;
-function rngFactory(value){var state=(value>>>0)||1;return function(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};}
+function rngFactory(value){var state=(value>>>0);return function(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};}
 function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
 function makeScene(){
 seed=clamp(Number(seedInput.value)||0,0,2147483647)>>>0;
@@ -83,7 +83,7 @@ frame++;if(frame%2===0)draw();raf=requestAnimationFrame(tick);
 function syncControls(){motionButton.textContent=paused?"Play motion":"Pause motion";motionButton.setAttribute("aria-pressed",String(paused));}
 function start(){if(stopped){makeScene();}paused=false;syncControls();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
 function pause(){paused=true;cancelAnimationFrame(raf);syncControls();}
-document.getElementById("regenerate").addEventListener("click",function(){pause();makeScene();if(!paused)start();});
+document.getElementById("regenerate").addEventListener("click",function(){var wasRunning=!paused&&!stopped;pause();makeScene();if(wasRunning)start();});
 motionButton.addEventListener("click",function(){if(paused)start();else pause();});
 document.getElementById("stop").addEventListener("click",function(){stopped=true;pause();document.getElementById("scene-summary").textContent="Motion stopped. The current scene remains visible.";});
 makeScene();if(!paused)start();
