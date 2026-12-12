@@ -65,3 +65,14 @@ A failed, unavailable, or unverifiable check is not a pass. No production deploy
 - The resulting push run 48994951654 also failed immediately. Its job record again had `steps: null`, no artifacts were listed, and log retrieval returned `BlobNotFound`.
 - This narrows the observable issue: the failure occurs before any workflow step is exposed by the Actions job/log APIs, including the new preflight step. It does **not** prove a runner, permissions, source-code, or GitHub service root cause.
 - The added diagnostics are ready to capture evidence if a future attempt reaches the runner. Gate C remains **BLOCKED**. Do not infer a passing validation from the earlier local 12/12 result.
+
+
+## Verification checkpoint — 2026-12-12, runner assignment evidence
+
+- Inspected the full Actions job record for run 48994998766, attempt 1, job 150697970279. It reports `runner_id: 0`, empty `runner_name`, `runner_group_id: 0`, `runner_group_name: ""`, requested label `ubuntu-latest`, and `steps: []`.
+- The job was created at 16:01:56Z and completed at 16:01:58Z with conclusion `failure`; no runner identity was assigned in the returned record.
+- The workflow definition itself is present and active, and the fetched candidate workflow parses as YAML-shaped text with the expected push, pull_request, and workflow_dispatch triggers and a single ubuntu-latest job. This is not proof that GitHub accepted or dispatched the job to a runner.
+- The job-log endpoint returned HTTP 404 with Azure `BlobNotFound`; the run artifact listing returned zero artifacts. The configured preflight step therefore did not produce evidence.
+- Evidence now points to failure before runner assignment, rather than a failure inside `verify.py`, checkout, or the diagnostic shell commands. The precise upstream cause remains unproven: available data does not distinguish Actions service/runner allocation, account or repository execution restrictions, usage/billing limits, or another dispatch policy.
+- Do not change application code, swap runner images, disable security controls, or deploy around this gate without evidence. The next required diagnostic is GitHub-side run/check annotations and account/repository Actions eligibility or Support-side runner-dispatch telemetry. This connector did not expose those annotations or administrative settings.
+- Gate C remains **BLOCKED**. No runtime enforcement, key provisioning, account restriction, device disconnection, or deployment was performed.
