@@ -1,9 +1,38 @@
 name: Genesis 38 registry integrity
-on: [push, pull_request]
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   verify:
+    name: registry-integrity-and-diagnostics
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
+      - name: Runner preflight (retain diagnostics)
+        if: always()
+        run: |
+          set -u
+          mkdir -p "$RUNNER_TEMP"
+          {
+            echo "diagnostic_stage=runner_preflight"
+            echo "utc_time=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "runner_os=$RUNNER_OS"
+            echo "runner_arch=$RUNNER_ARCH"
+            echo "github_event=$GITHUB_EVENT_NAME"
+            echo "github_sha=$GITHUB_SHA"
+            echo "workspace=$GITHUB_WORKSPACE"
+            uname -a || true
+            id || true
+            pwd || true
+            git --version || true
+            if command -v python3 >/dev/null 2>&1; then python3 --version; else echo "python3=missing"; fi
+          } 2>&1 | tee "$RUNNER_TEMP/genesis38-preflight.log"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -11,14 +40,21 @@ jobs:
       - name: Validate settings and registry (retain diagnostics)
         run: |
           set -o pipefail
-          python3 verify.py 2>&1 | tee "$RUNNER_TEMP/genesis38-registry-verify.log"
-          python3 -m json.tool pet-settings.json > /dev/null
-          python3 -m json.tool registry.json > /dev/null
-      - name: Upload registry diagnostics
+          {
+            echo "diagnostic_stage=registry_validation"
+            python3 --version
+            python3 verify.py
+            python3 -m json.tool pet-settings.json > /dev/null
+            python3 -m json.tool registry.json > /dev/null
+            echo "registry_validation=passed"
+          } 2>&1 | tee "$RUNNER_TEMP/genesis38-registry-verify.log"
+      - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: genesis38-registry-verify-${{ github.run_id }}
-          path: ${{ runner.temp }}/genesis38-registry-verify.log
-          if-no-files-found: ignore
-          retention-days: 7
+          name: genesis38-registry-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/genesis38-preflight.log
+            ${{ runner.temp }}/genesis38-registry-verify.log
+          if-no-files-found: warn
+          retention-days: 14
