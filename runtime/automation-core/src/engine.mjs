@@ -89,9 +89,9 @@ export class AutomationEngine {
     const created = [];
     for (const job of due) {
       const scheduledFor = job.nextRunAt;
+      created.push(await this.#enqueue(job, { scheduledFor }, `${job.jobId}:${scheduledFor}`));
       job.nextRunAt = iso(Date.parse(scheduledFor) + job.trigger.everyMs);
       await this.#record({ type: 'JOB_SCHEDULE_ADVANCED', jobId: job.jobId, nextRunAt: job.nextRunAt, at: iso(now) });
-      created.push(await this.#enqueue(job, { scheduledFor }, `${job.jobId}:${scheduledFor}`));
     }
     return created;
   }
