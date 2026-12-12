@@ -6,8 +6,8 @@
 ## Local evidence
 
 - Node.js 22 syntax checks passed for `src/engine.mjs` and `src/server.mjs`.
-- Engine regression suite: 5 passed, 0 failed.
-- HTTP smoke test: health route returned 200; unauthenticated API request returned 401; authenticated job registration returned 201; event submission returned 202; drain returned a succeeded instance.
+- Engine and HTTP integration suite: 8 passed, 0 failed.
+- HTTP integration test covers health, unauthorized rejection, authenticated job registration, event submission, and successful instance completion.
 
 ## Safety and scope
 
