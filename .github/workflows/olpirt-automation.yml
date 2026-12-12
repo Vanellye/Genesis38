@@ -1,0 +1,32 @@
+name: OLPIRT Automation Core
+
+on:
+  push:
+    branches:
+      - feature/vortex-ethics-foundation-20261212
+    paths:
+      - "runtime/automation-core/**"
+      - ".github/workflows/olpirt-automation.yml"
+  pull_request:
+    paths:
+      - "runtime/automation-core/**"
+      - ".github/workflows/olpirt-automation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax checks
+        run: |
+          node --check runtime/automation-core/src/engine.mjs
+          node --check runtime/automation-core/src/server.mjs
+      - name: Regression tests
+        working-directory: runtime/automation-core
+        run: npm test
