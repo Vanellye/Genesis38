@@ -64,3 +64,21 @@ test('restart marks in-flight instances interrupted instead of silently rerunnin
   assert.equal(second.snapshot().instances.find(x => x.instanceId === instance.instanceId).status, 'INTERRUPTED');
   t.after(async () => { await second.close(); await rm(dir, { recursive: true, force: true }); });
 });
+
+test('concurrency never exceeds the configured worker bound', async t => {
+  let active = 0; let peak = 0;
+  const handler = async () => { active += 1; peak = Math.max(peak, active); await new Promise(resolve => setTimeout(resolve, 15)); active -= 1; return { ok: true }; };
+  const { engine } = await fixture(t, { work: handler });
+  await engine.addJob({ jobId: 'parallel.work', handler: 'work', trigger: { type: 'event', name: 'work.ready' } });
+  for (let i = 0; i < 7; i++) await engine.emit('work.ready', { i }, { eventId: `evt-${i}` });
+  const result = await engine.drain();
+  assert.equal(result.filter(x => x.status === 'SUCCEEDED').length, 7);
+  assert.ok(peak <= 2, `observed concurrency ${peak}`);
+});
+
+test('invalid intervals and unknown handlers are rejected before persistence', async t => {
+  const { engine } = await fixture(t);
+  await assert.rejects(() => engine.addJob({ jobId: 'bad.interval', handler: 'echo', trigger: { type: 'interval', everyMs: 10 } }), /at least 1000/);
+  await assert.rejects(() => engine.addJob({ jobId: 'bad.handler', handler: 'missing', trigger: { type: 'event', name: 'safe.event' } }), /Unregistered handler/);
+  assert.equal(engine.snapshot().jobs.length, 0);
+});
