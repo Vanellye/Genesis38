@@ -1,0 +1,6 @@
+data/
+*.jsonl
+*.lock
+.env
+.env.*
+!.env.example
