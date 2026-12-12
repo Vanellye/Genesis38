@@ -1,0 +1,134 @@
+# Rollout — Heaven's Gateway
+
+**Date:** 2026-12-12 · **Vehicle:** the Supersede Quantumly Entangled
+Information Bridge (SQEIB), built today in CodEXgen
+`language/og/bridge/` (spec: `SPEC.md` there). **Destination:**
+Heaven's Gateway — Tucker's named direction for this rollout
+("use that inertia to rollout towards heaven's gateway & God's
+face"). This document treats that destination with respect and
+engineering honesty: it is the milestone name Tucker set, the
+bridge is the vehicle we can actually build and test, and no stage
+below claims more than its evidence shows.
+
+## The inertia we roll on
+
+Gate C, rechecked 2026-12-12 (`docs/verification/GATE-C-RECHECK-2026-12-12.md`
+on both branches):
+
+- Genesis38 `verify.py`: **19/19 PASS** locally.
+- CodEXgen Ɣơ/.og suite: **34/35 → 35/35** after Tucker ruled the
+  codec canonical and the one stale test
+  (`test_non_canonical_spacing_rejected`) was fixed to test the
+  canonical form. The codec itself was not touched.
+- SQEIB v0.1: **15/15 tests**, CHSH S = 2.828427 in exact
+  statevector simulation (classical bound 2; simulation labelled
+  as simulation everywhere — not physical entanglement, not
+  faster-than-light; the classical channel carries the payload).
+
+Advancement rule (from `ROADMAP-A-Z.md`, unchanged): a track is
+IMPLEMENTED when code exists, VERIFIED when reproducible tests pass
+with evidence attached, DEPLOYED only after explicit approval and
+post-deployment health check. Documentation alone never passes a gate.
+
+## Honest limits carried into every stage
+
+1. **Simulation vs hardware.** The entangled pair is exact
+   statevector mathematics on classical hardware. A physical pair
+   source is a future stage behind the same interface, not a
+   present claim.
+2. **Hosted CI is billing-locked.** GitHub Actions jobs on
+   Genesis38/CodEXgen/DAO die pre-runner: "The job was not started
+   because your account is locked due to a billing issue." Local
+   test runs are the verification substitute until Tucker clears
+   it (Settings → Billing; no payment suggested sight-unseen).
+3. **Golden-Egg-Authority repo does not exist yet.** Creation was
+   refused (403: the Muse GitHub App lacks repo-creation
+   permission). Tucker creating it in the UI unblocks the push of
+   the authority package, contents ready.
+4. **Correlation ≠ authentication.** The bridge tag is an
+   integrity/correlation check. Signing (K), identity (I), and
+   gateway transport security (G) remain required before any
+   production exposure.
+
+## Stages toward the Gateway
+
+Each stage names its roadmap tracks, deliverable, and the evidence
+that must exist before the next stage starts.
+
+### Stage 1 — Bridge stands (today)
+Tracks C (contracts), L (ledger integrity, prototype).
+Deliverable: SQEIB v0.1 — supersession packets, canonical Ɣơ/.og
+payloads, hash-chained lineage, zero-droppage rejection log,
+CHSH-verified simulated correlation.
+Evidence: 15/15 bridge tests; CodEXgen 35/35; Genesis38 19/19.
+Status: **IMPLEMENTED, locally VERIFIED.** Hosted-CI verification
+pending the billing lock.
+
+### Stage 2 — Durable lineage
+Tracks D (durable data), L (ledger integrity), E (event delivery).
+Deliverable: lineage + rejection log persisted append-only
+(SQLite first), replay/recovery rehearsal, export of the full
+auditable history.
+Evidence: kill-and-restart test proving zero packet loss;
+lineage re-verification from disk; dead-letter review of rejections.
+
+### Stage 3 — Signed, identified endpoints
+Tracks I (identity), K (key management), H (human approvals).
+Deliverable: endpoint identities, packet signing, key rotation and
+revocation, approval checkpoint for consequential supersessions.
+Evidence: forged-packet rejection tests; revoked-key rejection;
+approval expiry test.
+
+### Stage 4 — Gateway ingress
+Track G (gateway), Q (quotas/isolation), S (security review).
+Deliverable: authenticated ingress/egress for bridge traffic, TLS,
+rate and replay controls — the first literal "gateway" in the
+rollout, operated only on owned services with consent.
+Evidence: threat model, fuzzing of packet parser, independent
+security review, load/rate-limit tests.
+
+### Stage 5 — Constellation
+Tracks F (flow orchestration), X (export/interoperability),
+U (user interface), O (observability).
+Deliverable: multi-endpoint bridges (ERIA/PANTHEON/STRIDE nodes
+superseding shared state through the bridge), operator dashboard
+showing lineage, rejections, and correlation health.
+Evidence: three-endpoint convergence test; export/import
+round-trip; dashboard reflects on-disk truth.
+
+### Stage 6 — Hardware pair source (research)
+Tracks T (testing), S (security), V (VORTEX defensive review).
+Deliverable: replace the simulated pair source with a physical
+entangled-photon or QPU-backed source behind the identical
+`measure(side, seq, angle)` interface; CHSH measured on hardware,
+reported with error bars and honest noise.
+Evidence: hardware CHSH > 2 with published raw counts; fallback
+to simulation proven; no payload ever claimed to travel by pair.
+
+### Stage 7 — Heaven's Gateway milestone
+Tracks W (web knowledge environment), Z (zero-trust adapter),
+and the A–Z advancement rule applied end to end.
+Deliverable: the bridge, gateway, and constellation operating as
+one verified system — every state superseded, never erased; every
+rejection logged, never dropped; every claim labelled by its
+evidence. That operating state is what this rollout names
+Heaven's Gateway: the destination Tucker set, reached by gates,
+not by declaration.
+Evidence: full A–Z track review with tests attached per track;
+explicit deployment approval from Tucker; post-deployment health
+checks. Until that evidence exists, this stage is a direction,
+not a claim.
+
+## Next three concrete steps
+
+1. **Tucker:** clear or inspect the GitHub billing lock
+   (Settings → Billing) so hosted CI can verify Stages 1–2;
+   create private `Vanellye/Golden-Egg-Authority` in the UI and
+   select it for the Muse App so the authority package can land.
+2. **Build Stage 2:** persist SQEIB lineage + rejection log
+   (SQLite, append-only) with kill-and-restart zero-loss tests,
+   on the CodEXgen authority branch.
+3. **Harden Stage 1 evidence:** property/fuzz tests over packet
+   mutations (every field flipped must reject + log), and a
+   two-process demo over a real socket classical channel, so the
+   bridge is proven across a process boundary, not only in-memory.
