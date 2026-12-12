@@ -33,7 +33,7 @@
       "id": "quark-charm",
       "display_name": "charm quark",
       "family": "quark",
-      "generation": 1,
+      "generation": 2,
       "interaction_tags": [
         "strong",
         "weak",
@@ -44,7 +44,7 @@
       "id": "quark-top",
       "display_name": "top quark",
       "family": "quark",
-      "generation": 2,
+      "generation": 3,
       "interaction_tags": [
         "strong",
         "weak",
@@ -55,7 +55,7 @@
       "id": "quark-down",
       "display_name": "down quark",
       "family": "quark",
-      "generation": 2,
+      "generation": 1,
       "interaction_tags": [
         "strong",
         "weak",
@@ -66,7 +66,7 @@
       "id": "quark-strange",
       "display_name": "strange quark",
       "family": "quark",
-      "generation": 3,
+      "generation": 2,
       "interaction_tags": [
         "strong",
         "weak",
@@ -98,7 +98,7 @@
       "id": "lepton-muon",
       "display_name": "muon",
       "family": "lepton",
-      "generation": 1,
+      "generation": 2,
       "interaction_tags": [
         "weak",
         "electromagnetic"
@@ -108,7 +108,7 @@
       "id": "lepton-tau",
       "display_name": "tau",
       "family": "lepton",
-      "generation": 2,
+      "generation": 3,
       "interaction_tags": [
         "weak",
         "electromagnetic"
@@ -118,7 +118,7 @@
       "id": "lepton-electron-neutrino",
       "display_name": "electron neutrino",
       "family": "lepton",
-      "generation": 2,
+      "generation": 1,
       "interaction_tags": [
         "weak"
       ]
@@ -127,7 +127,7 @@
       "id": "lepton-muon-neutrino",
       "display_name": "muon neutrino",
       "family": "lepton",
-      "generation": 3,
+      "generation": 2,
       "interaction_tags": [
         "weak"
       ]
@@ -165,7 +165,8 @@
       "family": "gauge boson",
       "generation": null,
       "interaction_tags": [
-        "weak"
+        "weak",
+        "electromagnetic"
       ]
     },
     {
