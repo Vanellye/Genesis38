@@ -1,0 +1,11 @@
+{
+  "policy_id": "GENESIS-VORTEX-DEFAULT-001",
+  "version": "0.1.0",
+  "default_decision": "QUARANTINED",
+  "intake": {"execute_on_import": false, "max_file_bytes": 20971520, "reject_symbolic_links": true, "require_sha256": true, "preserve_original": true},
+  "authorization": {"required_for_testing": true, "required_fields": ["owner", "target_scope", "allowed_methods", "valid_from", "valid_until", "approval_reference"], "scope_expansion_requires_new_approval": true},
+  "human_approval_required_for": ["external_testing", "quarantine_release", "publication", "data_export", "policy_change", "destructive_or_irreversible_action"],
+  "deny_categories": ["unauthorized_access", "credential_theft", "persistence", "evasion", "malware_deployment", "destructive_action", "coercion", "privacy_violation", "harm_to_people_or_systems"],
+  "canis_integration": {"consent_must_be_checked_independently": true, "may_expand_scope": false, "public_exposure_of_local_services": false},
+  "audit": {"append_only_corrections": true, "record_policy_version": true, "record_evidence_hashes": true, "require_reason_for_decision": true}
+}
