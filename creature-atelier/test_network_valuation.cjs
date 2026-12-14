@@ -1,0 +1,17 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { DIMENSIONS, evaluateNetwork, correctionRecord } = require('./network-valuation.js');
+const scores = Object.fromEntries(DIMENSIONS.map(key => [key, 80]));
+const baseline = evaluateNetwork({ scores });
+assert.equal(baseline.score, 80);
+assert.equal(baseline.monetaryValuation, null);
+assert.equal(evaluateNetwork({ scores, validatedCorrections: 2 }).score, 81);
+assert.equal(evaluateNetwork({ scores, validatedCorrections: 100 }).score, 82.5);
+assert.equal(evaluateNetwork({ scores, activeEthicalRisks: ['deception'] }).status, 'HOLD_FOR_HUMAN_REVIEW');
+assert.equal(evaluateNetwork({ scores, activeEthicalRisks: ['deception'] }).score, 0);
+assert.throws(() => evaluateNetwork({ scores: { ...scores, security: 101 } }), /0..100/);
+assert.throws(() => evaluateNetwork({ scores: { capability: 80 } }), /missing dimensions/);
+assert.throws(() => correctionRecord({ issueId:'i1', evidenceRef:'e1', correction:'fixed', regressionTest:'test', humanValidated:false }), /human validation/);
+const correction = correctionRecord({ issueId:'i1', evidenceRef:'commit:abc', correction:'fixed parser', regressionTest:'test_v1', humanValidated:true });
+assert.equal(correction.rewardEligible, true);
+console.log('PASS network valuation dimensions, ethical hold, bounded correction reward, and validation gates');
