@@ -32,6 +32,12 @@ jobs:
           bash -n creature-atelier/termux-boot-quantum.sh
           bash -n creature-atelier/termux-quantum.sh
           bash -n creature-atelier/termux-1.6.5-preflight.sh
+          bash -n creature-atelier/termux-boot-vortex.sh
+      - name: Validate VORTEX ingestion and integrity tests
+        run: |
+          python -m py_compile creature-atelier/vortex.py creature-atelier/test_vortex.py
+          cd creature-atelier
+          python -B -m unittest -v test_vortex.py
       - name: Validate JavaScript
         run: |
           node --check creature-atelier/app.js
