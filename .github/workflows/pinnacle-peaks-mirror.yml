@@ -43,6 +43,7 @@ jobs:
           node --check creature-atelier/app.js
           node --check creature-atelier/server-hub.js
           node --check creature-atelier/quantum-simulator.js
+          node --test creature-atelier/test_network_valuation.cjs
       - name: Build Android companion APK
         working-directory: android-companion
         run: gradle --no-daemon :app:assembleDebug
