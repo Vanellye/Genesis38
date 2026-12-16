@@ -24,3 +24,8 @@ Branch: `feature/vortex-ethics-foundation-20261212`
 ## Limits
 
 The renderer is an illustrative visual metaphor, not a physical ether, quantum field, or experimental particle simulator. The catalogue is an educational index, not a complete numerical particle database. No deployment or GitHub Pages activation is claimed.
+
+
+## Quarantine override — 2026-12-16
+
+**Status: QUARANTINED / FROZEN.** P1–P6 source artifacts remain preserved, but no runtime integration, publication route, cross-track adapter, or dependent execution may be started or enabled. Historical prototypes are not authorization.
