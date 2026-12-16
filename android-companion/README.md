@@ -1,30 +1,19 @@
-# Genesis38 Android Companion (prototype)
+# Genesis38 Companion
 
-This is a separate, native Android companion shell for the Genesis38 pet studio.
+Native Android companion shell based on the published Genesis38 registry (38 characters, five groups).
 
-## What it provides
-- User-initiated floating pet bubble using Android's overlay permission.
-- Draggable bubble that stays above other apps while the foreground service is active.
-- Feed, pamper/groom, play, rest, and teach actions in a small overlay panel.
-- A persistent foreground-service notification and an explicit Stop control in the launcher activity.
-- Minimum Android API 26; target API 34.
+## Companion interaction
+- Select any published companion from the launcher roster.
+- Animal emoji are display avatars only; the published names and group identities remain unchanged.
+- Drag the floating companion across the screen. Tap it to open its companion panel.
+- Feed, groom, play, rest, teach, and treat controls update local care meters.
+- Grant **Display over other apps** to show the floating companion. Stop the service from the launcher at any time.
 
-## Important boundaries
-- The overlay requires the user to grant **Display over other apps** in Android Settings. It cannot silently appear over other apps.
-- Android may stop foreground services under battery, policy, or user restrictions. The user can stop it at any time.
-- This prototype uses a local fallback care model. It does **not** connect to CANIS Sett Gateway or claim that an AI companion is running.
-- The Android overlay is intentionally isolated from the CANIS bridge. The bridge's repeated crash must not take down the launcher or overlay.
-- Care values currently live in service memory and reset when the service restarts. The Genesis38 web studio separately persists care state and journal in browser local storage.
-- No microphone, contacts, location, accessibility service, or broad file permissions are requested.
+## Local file inbox
+- Use **Add files to local AI inbox** or the shortcut in the floating panel.
+- Android's document picker accepts one or multiple files.
+- The app records user-granted content URI references and shows the selected file names. It does not read file contents into a model or upload them in this build.
+- A local inference adapter remains a separate integration gate and must bind only to an explicitly configured on-device runtime. Cloud/network execution stays disabled unless separately authorized.
 
-## Build
-Open this folder as an Android Gradle project, use JDK 17 and Android SDK 35, then run:
-
-```sh
-gradle --no-daemon :app:assembleDebug
-```
-
-Install the resulting `app/build/outputs/apk/debug/app-debug.apk` on an Android device. Launch Genesis38 Companion, grant overlay permission, then tap Enable floating companion.
-
-## Next integration gate
-Add a versioned, timeout-bounded CANIS client behind a separate process/service boundary, with health checks, reconnection backoff, and a local fallback. Do not bind the overlay lifecycle to CANIS process health. Verify on-device process death, permission revocation, orientation changes, and Android battery-management behavior before calling the overlay production-ready.
+## Build and privacy
+Use JDK 17 and Android SDK 35: `gradle --no-daemon :app:assembleDebug`. Minimum Android API 26; target API 34. The app requests no microphone, contacts, location, accessibility or broad file-storage permissions.

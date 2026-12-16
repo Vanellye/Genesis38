@@ -7,7 +7,26 @@ android {
         applicationId 'org.genesis38.companion'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '0.1.0'
+        versionCode (System.getenv('VERSION_CODE') ?: '2').toInteger()
+        versionName System.getenv('VERSION_NAME') ?: '0.2.0'
+    }
+    signingConfigs {
+        release {
+            def storeFilePath = System.getenv('GENESIS38_KEYSTORE_FILE')
+            if (storeFilePath) {
+                storeFile file(storeFilePath)
+                storePassword System.getenv('GENESIS38_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('GENESIS38_KEY_ALIAS')
+                keyPassword System.getenv('GENESIS38_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('GENESIS38_KEYSTORE_FILE')) {
+                signingConfig signingConfigs.release
+            }
+        }
     }
 }
