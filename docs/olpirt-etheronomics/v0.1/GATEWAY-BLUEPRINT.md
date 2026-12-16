@@ -85,3 +85,8 @@ Historical commits and audit evidence remain immutable. A historical mention is 
 5. Optional Android VPN proof of concept with clear disclosure.
 6. Independent review, staged pilot, rollback rehearsal.
 7. Release only after all evidence is attached to the build.
+
+
+## Quarantine override — 2026-12-16
+
+This blueprint is retained as historical design material only. All gateway ingress/egress, browser and Android adapter activation, peer handshakes, and dependent routes are frozen by GATE-C-QUARANTINE-2026-12-16. No rollout or connection is authorized by this blueprint until a separately reviewed replacement gate receives new owner approval.
