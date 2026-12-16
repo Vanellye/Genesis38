@@ -81,3 +81,8 @@ A Vercel deployment-history check found one Vortex-related preview for project `
 That commit contains a Vortex↔CANIS integration contract and a separate Go CANIS companion gateway. The contract explicitly says it is documentation only and forbids public exposure of the Termux loopback service on port 8876. The Go gateway's Compose file publishes host port 8080 on `127.0.0.1`; its Go server binds inside the container to `:8080`. Its deployment guide describes a possible existing-server/reverse-proxy setup, but no host identity, live container, production Vercel target, or active reverse-proxy route was verified here.
 
 **Classification:** adjacent Vortex/CANIS gateway; no Gate C runtime or Gate C handshake was identified in the inspected commit. It is not automatically treated as Gate C and was not modified or stopped. The preview deployment being READY is not evidence that a Gate C service is running.
+
+
+### Adjacent gateway smoke-test quarantine
+
+A separate audit PR was opened in `Vanellye/olpirt-stride-next`: [PR #15](https://github.com/Vanellye/olpirt-stride-next/pull/15). It targets only the adjacent `feature/vortex-ethics-gateway-contracts-20261212` branch, preserves the original `gateway-go/dig.sh` bytes in Git history, and proposes a fail-closed stub. It is not a Gate C implementation. CI was still running at the time of this record; the PR remains draft and unmerged. No remote gateway or deployment was stopped.
