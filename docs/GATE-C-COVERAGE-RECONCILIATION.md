@@ -86,3 +86,9 @@ That commit contains a Vortex↔CANIS integration contract and a separate Go CAN
 ### Adjacent gateway smoke-test quarantine
 
 A separate audit PR was opened in `Vanellye/olpirt-stride-next`: [PR #15](https://github.com/Vanellye/olpirt-stride-next/pull/15). It targets only the adjacent `feature/vortex-ethics-gateway-contracts-20261212` branch, preserves the original `gateway-go/dig.sh` bytes in Git history, and proposes a fail-closed stub. It is not a Gate C implementation. CI was still running at the time of this record; the PR remains draft and unmerged. No remote gateway or deployment was stopped.
+
+
+### Verification update
+
+- Genesis38 registry-integrity workflow runs `49732516487` and `49732508192` completed successfully for this audit branch commit.
+- The Vercel-related adjacent gateway smoke-test quarantine PR #15 passed both non-executing shell syntax and inert-stub checks in runs `49732651623` and `49732637863`. It remains a draft PR, not merged; no running service was stopped.
