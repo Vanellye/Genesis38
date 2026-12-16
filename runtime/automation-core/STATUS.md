@@ -18,3 +18,8 @@ The service binds to loopback only, uses one operator bearer token, limits reque
 - Hosted GitHub Actions result for `.github/workflows/olpirt-automation.yml`.
 - API integration tests committed into the automated suite.
 - Hosted CI result for the C contract changes.\n- Persistent database adapter, recovery/backup rehearsal, and security review.
+
+
+## Quarantine override — 2026-12-16
+
+**Status: QUARANTINED / FROZEN.** This status supersedes earlier prototype and verification claims for operational purposes. The automation-core HTTP entrypoint now fails closed before credentials, ledger, scheduler, or listener initialization. Historical engine code and tests are preserved as evidence only; no HTTP route or job/event execution is authorized. See docs/olpirt-etheronomics/v0.1/GATE-C-QUARANTINE-ORDER.md.
