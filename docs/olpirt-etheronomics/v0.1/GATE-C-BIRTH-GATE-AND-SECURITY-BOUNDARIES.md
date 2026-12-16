@@ -1,6 +1,6 @@
 # Genesis38 Runtime Gate C — Birth Gate and Security Boundaries
 
-Status: BLOCKED — hosted CI is failing and usable job logs are unavailable.
+Status: SUPERSEDED — QUARANTINED / FROZEN by GATE-C-QUARANTINE-2026-12-16. Historical details below are preserved as historical evidence, not operational authorization.
 
 This gate controls when downstream particle work may be treated as an integrated or releasable Genesis38 capability.
 
