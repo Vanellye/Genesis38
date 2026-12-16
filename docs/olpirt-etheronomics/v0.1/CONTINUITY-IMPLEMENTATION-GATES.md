@@ -67,3 +67,8 @@ The storage adapter must preserve the existing public engine contract and must n
 ## Current verified boundary
 
 The automation prototype currently uses a single-process JSONL event ledger, a local lock, in-process scheduler, bounded handler concurrency, and loopback-only HTTP listener. This is useful for a local prototype but does not yet meet Gate 2, 3, 4, or 5 production requirements. The contract implementation on the feature branch still requires a passing hosted CI run before it is treated as verified.
+
+
+## Quarantine override — 2026-12-16
+
+This ordered work plan is now non-operational. Gate C and all dependent implementation gates, routes, handshakes, adapters, and deployments are QUARANTINED / FROZEN. Only read-only inventory, preservation, independent review, and non-operational replacement-gate design may continue. This override supersedes earlier permission to continue isolated feature work.
