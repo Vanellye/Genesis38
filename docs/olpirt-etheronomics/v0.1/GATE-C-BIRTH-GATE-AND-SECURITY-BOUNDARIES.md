@@ -1,6 +1,6 @@
 # Genesis38 Runtime Gate C — Birth Gate and Security Boundaries
 
-Status: BLOCKED — hosted CI is failing and usable job logs are unavailable.
+Status: SUPERSEDED — QUARANTINED / FROZEN by GATE-C-QUARANTINE-2026-12-16. Remaining text is historical evidence, not operational authorization.
 
 This gate controls when downstream particle work may be treated as an integrated or releasable Genesis38 capability.
 
@@ -55,3 +55,6 @@ A failed, unavailable, or unverifiable check is not a pass. No production deploy
 - The settings/registry integrity predicates were independently recomputed against the fetched pet-settings.json and registry.json: 19 of 19 predicates passed. The Python verify.py script itself has not yet been executed in a local Python 3.12 environment.
 - Hosted runs 48993706763 (OLPIRT Automation Core) and 48993706479 (Genesis 38 registry integrity) both concluded failure. The job API returned null step data, no artifacts were available, and log retrieval returned BlobNotFound. The cause remains unconfirmed.
 - Therefore C is locally positive but not hosted-green; release gate C remains BLOCKED.
+
+
+See docs/olpirt-etheronomics/v0.1/GATE-C-QUARANTINE-ORDER.md for the controlling freeze.
