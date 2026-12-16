@@ -1,6 +1,10 @@
 import { createServer } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { AutomationEngine } from './engine.mjs';
+import { assertGateCOperational } from './gate-c-quarantine.mjs';
+
+// Fail closed before credentials, ledger locks, schedulers, or listeners start.
+assertGateCOperational('automation-core HTTP server startup');
 
 const token = process.env.OLPIRT_API_TOKEN;
 if (!token || token.length < 32) throw new Error('Set OLPIRT_API_TOKEN to a random value of at least 32 characters.');
