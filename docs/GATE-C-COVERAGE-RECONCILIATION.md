@@ -65,3 +65,19 @@ This was a **path-name inventory**, not a full content scan of every blob. A bra
 ## Release rule
 
 This record does not release Gate C. Any future replacement must be designed independently under the Unified Ethical Gate architecture and receive separate owner approval. Gate C remains quarantined regardless of replacement progress.
+
+
+## External deployment cross-check — Vercel and adjacent Vortex/CANIS work
+
+A Vercel deployment-history check found one Vortex-related preview for project `genesis38-static`:
+
+- Source repository: `Vanellye/olpirt-stride-next`.
+- Source branch: `feature/vortex-ethics-gateway-contracts-20261212`.
+- Source commit: `96d1aec6fc21022ffcd34afee6d55d5f3bda9a93`.
+- Deployment: `dpl_9Ed96qxQV4sTvjSQXVA1DGPfnoMH`, state `READY`, target `null` (preview/no production target shown).
+- Project metadata reported `live: false`; SSO protection was enabled for non-custom domains.
+- Vercel project routing-rule inventory returned zero rules.
+
+That commit contains a Vortex↔CANIS integration contract and a separate Go CANIS companion gateway. The contract explicitly says it is documentation only and forbids public exposure of the Termux loopback service on port 8876. The Go gateway's Compose file publishes host port 8080 on `127.0.0.1`; its Go server binds inside the container to `:8080`. Its deployment guide describes a possible existing-server/reverse-proxy setup, but no host identity, live container, production Vercel target, or active reverse-proxy route was verified here.
+
+**Classification:** adjacent Vortex/CANIS gateway; no Gate C runtime or Gate C handshake was identified in the inspected commit. It is not automatically treated as Gate C and was not modified or stopped. The preview deployment being READY is not evidence that a Gate C service is running.
