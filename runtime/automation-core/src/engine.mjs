@@ -2,11 +2,13 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, open, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { cloneJson, validateEventEnvelope, validateJobDefinition } from './contracts.mjs';
+import { assertGateCOperational } from './gate-c-quarantine.mjs';
 
 const iso = value => new Date(value).toISOString();
 
 export class AutomationEngine {
   constructor({ ledgerPath, handlers = {}, maxConcurrency = 2, defaultTimeoutMs = 15_000, clock = () => Date.now() }) {
+    assertGateCOperational('automation-core engine construction');
     if (!ledgerPath) throw new TypeError('ledgerPath is required');
     if (!Number.isInteger(maxConcurrency) || maxConcurrency < 1 || maxConcurrency > 32) throw new RangeError('maxConcurrency must be 1..32');
     this.ledgerPath = resolve(ledgerPath);
