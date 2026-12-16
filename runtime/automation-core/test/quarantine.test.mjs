@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { GATE_C_QUARANTINE, assertGateCOperational } from '../src/gate-c-quarantine.mjs';
+import { AutomationEngine } from '../src/engine.mjs';
 
 test('Gate C quarantine is immutable and denies all network surfaces', () => {
   assert.equal(GATE_C_QUARANTINE.frozen, true);
@@ -18,4 +19,8 @@ test('HTTP entrypoint checks quarantine before any listener can start', async ()
   const listen = source.indexOf('server.listen(');
   assert.ok(guard >= 0);
   assert.ok(listen > guard);
+});
+
+test('Gate C engine construction is disabled, not just its HTTP routes', () => {
+  assert.throws(() => new AutomationEngine({ ledgerPath: './must-not-create.jsonl' }), error => error.code === 'GATE_C_QUARANTINED');
 });
