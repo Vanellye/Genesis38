@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/vortex-ethics-foundation-20261212
+      - feature/gate-c-incident-containment-20261212
     paths:
       - "runtime/automation-core/**"
       - ".github/workflows/olpirt-automation.yml"
