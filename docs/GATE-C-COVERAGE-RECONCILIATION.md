@@ -92,3 +92,8 @@ A separate audit PR was opened in `Vanellye/olpirt-stride-next`: [PR #15](https:
 
 - Genesis38 registry-integrity workflow runs `49732516487` and `49732508192` completed successfully for this audit branch commit.
 - The Vercel-related adjacent gateway smoke-test quarantine PR #15 passed both non-executing shell syntax and inert-stub checks in runs `49732651623` and `49732637863`. It remains a draft PR, not merged; no running service was stopped.
+
+
+### SQEIB core bypass reconciliation
+
+A later review of CodEXgen `feature/yoro-og-contract-authority-20261212` found that its demo server/client checks did not block direct construction of the underlying SQEIB bridge/store classes or identity-generation helpers. A separate source-level fix is in draft [CodEXgen PR #143](https://github.com/Vanellye/CodEXgen/pull/143). Its quarantine tests and source compilation passed in run `49733504041`. It is not merged; the identified base branch remains an outstanding coverage gap until review and merge. This does not stop existing processes or other clones.
