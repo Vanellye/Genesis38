@@ -4,40 +4,55 @@
 **Controlling authority:** GATE-C-QUARANTINE-2026-12-16  
 **Purpose:** Separate verified source guards from unverified deployment, branch, and device coverage.
 
+## Branch enumeration completed
+
+A paginated GitHub branch listing returned **15 Genesis38 branches** (page 1 of 1, 100-item page size). Recursive Git tree requests completed for all 15 refs; none reported a truncated tree.
+
+| Branch | Relevant path result |
+|---|---|
+| `feature/gate-c-incident-containment-20261212` | Gate C automation-core source, server, engine and quarantine tests present |
+| `feature/vortex-ethics-foundation-20261212` | Gate C automation-core source, server, engine and quarantine tests present |
+| `audit/gate-c-coverage-reconciliation-20261215` | Same source tree inherited from the vortex branch; this is an audit branch, not independent enforcement |
+| `main` | Quarantine order document only; no automation-core runtime paths in tree |
+| Other 11 branches | No paths matching Gate C, automation-core, SQEIB, particle, or handshake terms in recursive tree-path scan |
+
+The 11 other branch names were: `feature/canis-genesis38-companions`, `feature/genesis38-1.6.5-unified-server-hub`, `feature/genesis38-cmake-canis-dig-gateway`, `feature/genesis38-hosted-apk-parity`, `feature/genesis38-interactive-companions`, `feature/genesis38-live-updates`, `feature/genesis38-local-cloud-ai`, `feature/genesis38-quantum-lab`, `feature/mosaic-olpirt-foundation-20261215`, `mirror/pinnacle-peaks-internal-os`, and `vivo-fork-write-check`.
+
+This was a **path-name inventory**, not a full content scan of every blob. A branch could contain a Gate C dependency under an unrelated filename. Do not treat absence of matching paths as proof that no equivalent functionality exists.
+
 ## Confirmed source records
 
 - `feature/vortex-ethics-foundation-20261212` contains `runtime/automation-core/src/gate-c-quarantine.mjs`.
 - The immutable policy throws `GATE_C_QUARANTINED` for attempted Gate C operation.
 - `runtime/automation-core/src/engine.mjs` calls the guard at the beginning of the constructor, before engine state or ledger work is initialized.
 - The controlling order states that the HTTP server must fail closed before credentials, ledger locks, scheduler creation, or listener startup.
-- `main` contains `docs/GATE-C-QUARANTINE-ORDER.md`, which records the freeze and the limitations of source-level enforcement.
-- The private control record lists `feature/gate-c-incident-containment-20261212` and `feature/vortex-ethics-foundation-20261212` as the two identified Genesis38 branches containing Gate C runtime guards.
+- `feature/gate-c-incident-containment-20261212` also contains the automation-core guard, server and quarantine tests.
+- `main` contains `docs/GATE-C-QUARANTINE-ORDER.md`, the policy record, but no runtime tree identified in this inspection.
 
 ## What this does prove
 
-- The inspected feature branch has a direct engine-construction guard.
-- The quarantine policy is immutable within the inspected module.
-- The recorded authority denies Gate C-dependent routes, execution, ingress/egress, peer synchronization, and handshakes.
+- The two identified Gate C feature branches contain source-level quarantine implementation.
+- The immutable policy module exists in the vortex branch.
+- The source tree contains the server and engine entry points and quarantine tests.
 - Historical source and test fixtures are intended to remain preserved.
 
 ## What this does not prove
 
-- It does not prove every Genesis38 branch, tag, fork, clone, build artifact, Termux checkout, or hosted deployment has the guard.
+- It does not prove all file contents on every branch were searched for equivalent functionality.
+- It does not prove every tag, fork, clone, build artifact, Termux checkout, or hosted deployment has the guard.
 - It does not prove a running process has stopped.
 - It does not prove all route aliases or external adapters have been inventoried.
-- It does not prove the HTTP guard is present in every branch unless the exact server file and test result are checked on that ref.
 - It does not establish that a separate Pantheon control gate or unrelated gateway is Gate C.
 - It does not authorize changes to Vela repositories or unrelated gateway branches.
 
 ## Reconciliation procedure
 
-1. Enumerate all branches and tags using complete pagination; save the exact enumeration and timestamp.
-2. Search every ref for Gate C identifiers, automation-core entry points, route registration, schedulers, dispatch, peer sync, SQEIB, and handshake functions.
-3. For each matching ref, record commit SHA, file path, blob SHA, guard position, and test evidence.
-4. Inventory deployments and device checkouts separately; source search cannot observe process state.
-5. For each running service, have the operator identify the process and deployment, then perform an approved shutdown and verify listener/process state.
-6. Preserve command output and hashes; never replay old handshakes or remove historical artifacts.
-7. Mark each scope as `VERIFIED_GUARDED`, `VERIFIED_STOPPED`, `NOT_PRESENT_IN_INSPECTED_REF`, or `UNKNOWN`. Never collapse these states into a single global "frozen" claim.
+1. Search file contents on every ref for Gate C identifiers, automation-core entry points, route registration, schedulers, dispatch, peer sync, SQEIB, and handshake functions.
+2. For each matching ref, record commit SHA, file path, blob SHA, guard position, and test evidence.
+3. Inventory deployments and device checkouts separately; source search cannot observe process state.
+4. For each running service, have the operator identify the process and deployment, then perform an approved shutdown and verify listener/process state.
+5. Preserve command output and hashes; never replay old handshakes or remove historical artifacts.
+6. Mark each scope as `VERIFIED_GUARDED`, `VERIFIED_STOPPED`, `NOT_PRESENT_IN_INSPECTED_REF`, or `UNKNOWN`. Never collapse these states into a single global "frozen" claim.
 
 ## Prohibited actions
 
