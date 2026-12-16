@@ -45,3 +45,15 @@ No provider result is claimed until a real bridge call returns a result. No hard
 - https://docs.quantinuum.com/nexus/trainings/getting_started.html
 - https://docs.quantinuum.com/nexus/trainings/notebooks/basics/jobs_results.html
 - https://github.com/Quantinuum/qnexus
+
+## Quantum-inspired specialist orchestration
+
+The Creature Atelier has 24 distinct engineering and creative specialist subagents. Each specialist has a stable, role-specific emoji identity in the roster and in collaboration responses. The selected creature remains the primary agent; enabling "Collaborate on next message" adds up to four selected specialists in a bounded parallel review.
+
+The `quantum-orchestrator.js` module contributes a transparent classical planning layer:
+- Four labeled review hypotheses: evidence, implementation/design, risk, and alternatives.
+- Specialist responses are gathered in parallel and ranked by a simple lexical relevance heuristic.
+- The selected role names and result count are shown in the conversation/status area.
+- The orchestration is classical software logic. It does not use superposition, quantum hardware, quantum speedup, or a quantum provider job.
+
+The local statevector simulator remains a separate, genuine circuit simulator in classical software. It can be used independently to build and sample ideal circuits. The optional Quantinuum Nexus bridge is a third, separate path and requires a user-operated broker. No agent response is a hardware measurement or provider result.

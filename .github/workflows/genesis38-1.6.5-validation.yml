@@ -1,0 +1,70 @@
+name: Genesis38 1.6.5 validation
+on:
+  push:
+    branches:
+      - feature/genesis38-1.6.5-unified-server-hub
+    paths:
+      - 'creature-atelier/**'
+      - '.github/workflows/genesis38-1.6.5-validation.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'creature-atelier/**'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check Termux shell syntax
+        run: |
+          bash -n creature-atelier/termux-boot-readiness.sh
+          bash -n creature-atelier/termux-boot-quantum.sh
+          bash -n creature-atelier/termux-quantum.sh
+          bash -n creature-atelier/termux-1.6.5-preflight.sh
+      - name: Check Python gateway and Quantum service
+        run: |
+          python -c "import ast,pathlib; [ast.parse(pathlib.Path(p).read_text(), filename=p) for p in ('creature-atelier/local_gateway.py','creature-atelier/quantum_service.py','creature-atelier/test_quantum_service.py')]"
+          cd creature-atelier
+          python -B -m unittest -v test_quantum_service.py
+      - name: Check JavaScript syntax
+        run: |
+          node --check creature-atelier/app.js
+          node --check creature-atelier/server-hub.js
+          node --check creature-atelier/quantum-simulator.js
+          node --check creature-atelier/quantum-lab.js
+          node --check creature-atelier/quantum-orchestrator.js
+      - name: Verify 38-companion registry
+        run: |
+          node -e "const r=require('./creature-atelier/genesis-registry.json'); if(r.version!==1||r.pets.length!==38||new Set(r.pets.map(p=>p.id)).size!==38||new Set(r.pets.map(p=>p.seed)).size!==38) process.exit(1); console.log('38 unique companion identities verified')"
+      - name: Browser quantum simulator regression
+        run: |
+          cd creature-atelier
+          node - <<'NODE'
+          const q=require('./quantum-simulator.js');
+          const r=q.run(2,[{name:'H',qubit:0},{name:'CX',control:0,target:1}],4096,42);
+          const p=r.probabilities,near=(a,b)=>Math.abs(a-b)<1e-8;
+          if(!near(p[0],.5)||!near(p[1],0)||!near(p[2],0)||!near(p[3],.5)) throw Error('Bell-state regression');
+          if(Object.values(r.counts).reduce((a,b)=>a+b,0)!==4096) throw Error('Shot-count regression');
+          console.log('Browser Bell-state and shot-count tests passed');
+          NODE
+      - name: Verify server hub assets are linked
+        run: |
+          grep -q 'server-hub.js' creature-atelier/index.html
+          grep -q 'server-hub.css' creature-atelier/index.html
+          grep -q 'server-hub.js' creature-atelier/service-worker.js
+          grep -q 'server-hub.css' creature-atelier/service-worker.js
+          grep -q 'local_gateway.py' creature-atelier/termux-quantum.sh
+          grep -q 'quantum_service.py' creature-atelier/termux-quantum.sh
+          grep -q 'q-run-service' creature-atelier/index.html
+      - name: Package Creature Atelier PWA
+        run: |
+          cd creature-atelier
+          zip -r ../genesis38-creature-atelier-1.6.5-pwa.zip . -x '__pycache__' '__pycache__/*' '*.pyc'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genesis38-creature-atelier-1.6.5-pwa
+          path: genesis38-creature-atelier-1.6.5-pwa.zip
+          if-no-files-found: error

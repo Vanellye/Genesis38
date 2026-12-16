@@ -1,0 +1,21 @@
+(()=>{'use strict';
+const KEY='genesis38.creature-atelier.v1', $=id=>document.getElementById(id);let registry=[],state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
+state.care=state.care||{};
+const petId=()=>{const m=($('petId')?.textContent||'').match(/CREATURE\s+(\d+)/);return m?m[1].padStart(3,'0'):'001'};
+const current=()=>state.care[petId()]||(state.care[petId()]={affection:0,fullness:70,events:[]});
+const persist=()=>{try{const latest=JSON.parse(localStorage.getItem(KEY)||'{}');latest.care=state.care;localStorage.setItem(KEY,JSON.stringify(latest));state=latest}catch(e){if($('careInfo'))$('careInfo').textContent='Care history could not be saved: device storage is full.'}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.renderCare=()=>{const x=current(),p=registry.find(v=>v.id===petId());if($('careInfo'))$('careInfo').textContent='Virtual care profile for '+(p?.species||'this creature')+'. These are companion-game signals, not real-animal feeding or veterinary instructions.';if($('affection'))$('affection').textContent=x.affection;if($('fullness'))$('fullness').textContent=x.fullness;if($('careCount'))$('careCount').textContent=x.events.length;if($('careMood'))$('careMood').textContent=x.fullness<25?'Needs a meal':x.affection>65?'Bonded':'Settled';if($('careLog'))$('careLog').innerHTML=x.events.slice(0,8).map(v=>'<div><b>'+esc(v.kind)+'</b> · '+esc(v.note)+' <small>'+new Date(v.at).toLocaleString()+'</small></div>').join('')||'No care events yet.'};
+function act(kind,a,f,note){const x=current();x.affection=Math.max(0,Math.min(100,x.affection+a));x.fullness=Math.max(0,Math.min(100,x.fullness+f));x.events.unshift({kind,note,at:Date.now()});x.events=x.events.slice(0,40);persist();window.renderCare()}
+function treat(){if(current().events.filter(v=>v.kind==='Treat'&&Date.now()-v.at<3600000).length>=2){$('careInfo').textContent='Treat limit reached in this simulation: two per hour. Try petting or play instead.';return}act('Treat',8,10,'Small occasional virtual reward')}
+$('petAction')?.addEventListener('click',()=>act('Petting',5,0,'Gentle attention'));
+$('treatAction')?.addEventListener('click',treat);
+$('feedAction')?.addEventListener('click',()=>act('Meal',2,35,'Meal recorded; consult species-appropriate guidance for real animals'));
+const chip=document.createElement('button');chip.type='button';chip.className='secondary';chip.id='dripTreat';chip.textContent='Drag treat';chip.draggable=true;chip.title='Drag this treat onto the creature portrait';chip.addEventListener('dragstart',e=>e.dataTransfer.setData('text/genesis38-treat','one'));$('careactions')?.appendChild(chip);
+$('avatar')?.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('text/genesis38-treat')){e.preventDefault();$('avatar').classList.add('droptarget')}});
+$('avatar')?.addEventListener('dragleave',()=>$('avatar').classList.remove('droptarget'));
+$('avatar')?.addEventListener('drop',e=>{if(e.dataTransfer.getData('text/genesis38-treat')){e.preventDefault();$('avatar').classList.remove('droptarget');treat()}});
+const zone=$('dropZone'),input=$('files');if(zone&&input){['dragenter','dragover'].forEach(t=>zone.addEventListener(t,e=>{e.preventDefault();zone.classList.add('dragover')}));['dragleave','drop'].forEach(t=>zone.addEventListener(t,e=>{e.preventDefault();zone.classList.remove('dragover')}));zone.addEventListener('drop',e=>{const dt=new DataTransfer();for(const f of Array.from(e.dataTransfer.files||[])){if(f.size<=200000&&(/\.(txt|md|csv|json|log)$/i.test(f.name)||f.type.startsWith('text/')))dt.items.add(f)}if(dt.files.length){input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));zone.textContent='Added '+dt.files.length+' file(s) to the local inbox.'}else zone.textContent='No supported text files found. Use TXT, Markdown, CSV, JSON or LOG files up to 200 KB.'})}
+fetch('./genesis-registry.json').then(r=>r.json()).then(r=>{registry=Array.isArray(r.pets)?r.pets:[];window.renderCare()}).catch(()=>window.renderCare());
+})();

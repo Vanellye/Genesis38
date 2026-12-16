@@ -2,7 +2,9 @@ name: Genesis38 Android Companion
 
 on:
   push:
-    branches: [feature/canis-genesis38-companions]
+    branches:
+      - feature/canis-genesis38-companions
+      - feature/genesis38-hosted-apk-parity
     paths:
       - 'android-companion/**'
       - '.github/workflows/genesis38-android-companion.yml'
