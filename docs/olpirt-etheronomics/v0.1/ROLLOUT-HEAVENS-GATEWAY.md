@@ -1,5 +1,7 @@
 # Rollout — Heaven's Gateway
 
+> **QUARANTINE OVERRIDE — 2026-12-16:** This historical rollout record is superseded for operational purposes by GATE-C-QUARANTINE-2026-12-16. All Gate C-dependent stages, gateway routes, SQEIB handshakes, and downstream runtime integrations are frozen. The stage descriptions below are preserved as historical claims and are not permission to operate, deploy, or resume. See docs/olpirt-etheronomics/v0.1/GATE-C-QUARANTINE-ORDER.md.
+
 **Date:** 2026-12-12 · **Vehicle:** the Supersede Quantumly Entangled
 Information Bridge (SQEIB), built today in CodEXgen
 `language/og/bridge/` (spec: `SPEC.md` there). **Destination:**
