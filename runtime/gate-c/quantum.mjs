@@ -45,5 +45,5 @@ export const createBellState=()=>new StateVector(2).h(0).cnot(0,1);
 
 export function sampleBellPair(shots=1000) {
   const measured=createBellState().measure(shots);
-  return {model:"complex-amplitude-state-vector-simulator",physical_quantum_hardware:false,shots,counts:measured.counts,probabilities:measured.probabilities,interpretation:"Ideal Bell-state same-basis simulation. Not a physical quantum device, hardware result, or Bell-inequality experiment."};
+  return {model:"complex-amplitude-state-vector-simulator",physical_quantum_hardware:false,shots,counts:{"00":measured.counts["00"]??0,"01":measured.counts["01"]??0,"10":measured.counts["10"]??0,"11":measured.counts["11"]??0},probabilities:measured.probabilities,interpretation:"Ideal Bell-state same-basis simulation. Not a physical quantum device, hardware result, or Bell-inequality experiment."};
 }
