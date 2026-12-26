@@ -32,7 +32,7 @@ jobs:
         run: bash scripts/gate-c/verify.sh
       - name: Run runtime, recovery and quantum simulator tests
         shell: bash
-        run: node --test runtime/gate-c/runtime.test.mjs
+        run: node --test runtime/gate-c/*.test.mjs
       - name: Record verification metadata
         shell: bash
         run: |
