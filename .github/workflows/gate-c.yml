@@ -16,16 +16,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  contract-and-repository-check:
-    name: Gate C contract and repository checks
+  contract-runtime-recovery-quantum:
+    name: Gate C contract, runtime, recovery and quantum research checks
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out isolated branch
         uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Verify Gate C contract and workflow
         shell: bash
         run: bash scripts/gate-c/verify.sh
+      - name: Run runtime, recovery and quantum simulator tests
+        shell: bash
+        run: node --test runtime/gate-c/runtime.test.mjs
       - name: Record verification metadata
         shell: bash
         run: |
@@ -34,6 +41,7 @@ jobs:
             echo "commit=${GITHUB_SHA}"
             echo "ref=${GITHUB_REF}"
             echo "runner=${RUNNER_OS}"
+            echo "node=$(node --version)"
             echo "workflow=${GITHUB_WORKFLOW}"
             echo "run_id=${GITHUB_RUN_ID}"
             echo "run_attempt=${GITHUB_RUN_ATTEMPT}"
@@ -42,7 +50,7 @@ jobs:
       - name: Upload verification evidence
         uses: actions/upload-artifact@v4
         with:
-          name: gate-c-contract-evidence
+          name: gate-c-runtime-recovery-quantum-evidence
           path: gate-c-evidence/verification.txt
           if-no-files-found: error
           retention-days: 30
