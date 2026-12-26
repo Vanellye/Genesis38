@@ -1,0 +1,48 @@
+name: Gate C verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - work/gate-c-birth-gate-reopen-20261226
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-c-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  contract-and-repository-check:
+    name: Gate C contract and repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out isolated branch
+        uses: actions/checkout@v4
+      - name: Verify Gate C contract and workflow
+        shell: bash
+        run: bash scripts/gate-c/verify.sh
+      - name: Record verification metadata
+        shell: bash
+        run: |
+          mkdir -p gate-c-evidence
+          {
+            echo "commit=${GITHUB_SHA}"
+            echo "ref=${GITHUB_REF}"
+            echo "runner=${RUNNER_OS}"
+            echo "workflow=${GITHUB_WORKFLOW}"
+            echo "run_id=${GITHUB_RUN_ID}"
+            echo "run_attempt=${GITHUB_RUN_ATTEMPT}"
+            date -u +"verified_at=%Y-%m-%dT%H:%M:%SZ"
+          } | tee gate-c-evidence/verification.txt
+      - name: Upload verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-c-contract-evidence
+          path: gate-c-evidence/verification.txt
+          if-no-files-found: error
+          retention-days: 30
