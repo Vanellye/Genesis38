@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createGateCServer } from "./server.mjs";
@@ -35,4 +35,8 @@ test("checkpoint round-trip preserves state and rejects tampering", async t => {
   const state = { epoch: 7, mode: "recovery-test" };
   await createCheckpoint(path, state);
   assert.deepEqual(await restoreCheckpoint(path), state);
+  const record = JSON.parse(await readFile(path, "utf8"));
+  record.payload = record.payload.replace("recovery-test", "tampered");
+  await writeFile(path, JSON.stringify(record));
+  await assert.rejects(() => restoreCheckpoint(path), /integrity verification failed/);
 });
