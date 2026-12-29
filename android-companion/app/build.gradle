@@ -2,13 +2,16 @@ plugins { id 'com.android.application' }
 
 android {
     namespace 'org.genesis38.companion'
-    compileSdk 35
+    compileSdk 36
+    buildFeatures {
+        buildConfig true
+    }
     defaultConfig {
         applicationId 'org.genesis38.companion'
         minSdk 26
-        targetSdk 34
-        versionCode (System.getenv('VERSION_CODE') ?: '2').toInteger()
-        versionName System.getenv('VERSION_NAME') ?: '0.2.0'
+        targetSdk 36
+        versionCode = (System.getenv('VERSION_CODE') ?: '2').toInteger()
+        versionName = System.getenv('VERSION_NAME') ?: '0.2.0'
     }
     signingConfigs {
         release {

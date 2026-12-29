@@ -54,7 +54,7 @@ public final class MainActivity extends Activity {
         TextView version=new TextView(this); version.setText("Installed version "+BuildConfig.VERSION_NAME); root.addView(version);
         scroller.addView(root); setContentView(scroller);
     }
-    private void startCompanion(){Intent i=new Intent(this,CompanionOverlayService.class);if(Build.VERSION.SDK_INT>=26)startForegroundService(i);else startService(i);status.setText("Floating companion started. Drag the pet to move it; tap to open its panel.");}
+    private void startCompanion(){Intent i=new Intent(this,CompanionOverlayService.class);if(Build.VERSION.SDK_INT>=26)startForegroundService(i);else startService(i);}
     private void selectPet(int index){
         Intent i=new Intent(this,CompanionOverlayService.class);i.setAction(CompanionOverlayService.ACTION_SELECT_PET);i.putExtra(CompanionOverlayService.EXTRA_PET_ID,IDS[index]);
         if(Build.VERSION.SDK_INT>=26)startForegroundService(i);else startService(i);
@@ -68,12 +68,15 @@ public final class MainActivity extends Activity {
         super.onActivityResult(requestCode,resultCode,data);
         if(requestCode!=PICK_FILES||resultCode!=RESULT_OK||data==null)return;
         StringBuilder picked=new StringBuilder();int count=0;ClipData clip=data.getClipData();
-        if(clip!=null){for(int i=0;i<clip.getItemCount();i++){Uri u=clip.getItemAt(i).getUri();retain(u,data);appendFile(picked,u);count++;}}
-        else if(data.getData()!=null){retain(data.getData(),data);appendFile(picked,data.getData());count++;}
+        if(clip!=null){for(int i=0;i<clip.getItemCount();i++){Uri u=clip.getItemAt(i).getUri();retain(u);appendFile(picked,u);count++;}}
+        else if(data.getData()!=null){retain(data.getData());appendFile(picked,data.getData());count++;}
         inbox.setText(count+" local file reference(s):\n"+picked);
         status.setText("File references added locally. No contents were sent to an AI or network service.");
     }
-    private void retain(Uri uri,Intent data){try{int flags=data.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION;getContentResolver().takePersistableUriPermission(uri,flags);}catch(Exception ignored){}}
+    private void retain(Uri uri){
+        try{getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);}
+        catch(SecurityException|IllegalArgumentException ignored){}
+    }
     private void appendFile(StringBuilder out,Uri uri){
         String name=uri.getLastPathSegment();long size=-1;
         try(Cursor c=getContentResolver().query(uri,null,null,null,null)){if(c!=null&&c.moveToFirst()){int ni=c.getColumnIndex(OpenableColumns.DISPLAY_NAME);if(ni>=0)name=c.getString(ni);int si=c.getColumnIndex(OpenableColumns.SIZE);if(si>=0&&!c.isNull(si))size=c.getLong(si);}}catch(Exception ignored){}
