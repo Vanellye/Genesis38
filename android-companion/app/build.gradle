@@ -3,6 +3,9 @@ plugins { id 'com.android.application' }
 android {
     namespace 'org.genesis38.companion'
     compileSdk 36
+    buildFeatures {
+        buildConfig true
+    }
     defaultConfig {
         applicationId 'org.genesis38.companion'
         minSdk 26
