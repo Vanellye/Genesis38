@@ -49,12 +49,16 @@ jobs:
             :app:testDebugUnitTest \
             :app:lintDebug \
             :app:assembleDebug
-      - name: Verify debug APK structure and alignment
+      - name: Verify debug APK structure, policy metadata and alignment
         run: |
+          set -euo pipefail
           APK=android-companion/app/build/outputs/apk/debug/app-debug.apk
           test -s "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 -v 4 "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='org.genesis38.companion'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "sdkVersion:'26'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "targetSdkVersion:'36'"
           sha256sum "$APK" | tee "$APK.sha256"
       - name: Prepare release signing key
         if: ${{ env.GENESIS38_KEYSTORE_BASE64 != '' }}
@@ -69,12 +73,16 @@ jobs:
         run: gradle --no-daemon --stacktrace :app:assembleRelease
       - name: Verify release APK
         run: |
-          APK=android-companion/app/build/outputs/apk/release/app-release.apk
-          test -s "$APK"
+          set -euo pipefail
+          APK="$(find android-companion/app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          test -n "$APK" && test -s "$APK"
           if [ -n "$GENESIS38_KEYSTORE_BASE64" ]; then
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           else
-            echo "Release APK is unsigned because no release signing secret is configured."
+            case "$APK" in
+              *-unsigned.apk) echo "Release APK is unsigned because no release signing secret is configured." ;;
+              *) echo "Unexpected release signing state: $APK"; exit 1 ;;
+            esac
           fi
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 -v 4 "$APK"
           sha256sum "$APK" | tee "$APK.sha256"
@@ -85,8 +93,8 @@ jobs:
           path: |
             android-companion/app/build/outputs/apk/debug/app-debug.apk
             android-companion/app/build/outputs/apk/debug/app-debug.apk.sha256
-            android-companion/app/build/outputs/apk/release/app-release.apk
-            android-companion/app/build/outputs/apk/release/app-release.apk.sha256
+            android-companion/app/build/outputs/apk/release/*.apk
+            android-companion/app/build/outputs/apk/release/*.apk.sha256
           if-no-files-found: error
           retention-days: 14
       - name: Remove signing key
